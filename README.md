@@ -23,10 +23,10 @@ Live: https://vinhhsk.io.vn/Tap-Tho/
 4. Thở 4–7–8
 5. Đếm hơi thở 1–10 rồi quay lại
 6. Dẫn khí Tiểu chu thiên (8 điểm, đếm giây từng điểm, đếm vòng)
-7. Co–thả cơ sàn chậu (Kegel + thả lỏng sâu)
+7. Co–thả cơ sàn chậu (co kèm thả lỏng sâu)
 8. Thổ nạp thu công 30 hơi
 
-Mỗi bài ghi rõ nguồn: phần nào theo sách cổ Trung Hoa (Tố Nữ Kinh, Ngọc Phòng Bí Quyết/Y Tâm Phương, Đạo gia tiểu chu thiên) và phần nào là bài tập hiện đại (thở hộp, 4–7–8, Kegel, thở cơ hoành). Không gán bài hiện đại cho sách cổ.
+Mỗi bài ghi rõ nguồn: phần nào theo sách cổ Trung Hoa (Tố Nữ Kinh, Ngọc Phòng Bí Quyết/Y Tâm Phương, Đạo gia tiểu chu thiên) và phần nào là bài tập hiện đại (thở hộp, 4–7–8, co–thả cơ sàn chậu, thở cơ hoành). Không gán bài hiện đại cho sách cổ.
 
 ## Chạy offline
 
