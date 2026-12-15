@@ -26,7 +26,7 @@ Live: https://vinhhsk.io.vn/Tap-Tho/
 7. Co–thả cơ sàn chậu (co kèm thả lỏng sâu)
 8. Thổ nạp thu công 30 hơi
 
-Mỗi bài ghi rõ nguồn: phần nào theo sách cổ Trung Hoa (Tố Nữ Kinh, Ngọc Phòng Bí Quyết/Y Tâm Phương, Đạo gia tiểu chu thiên) và phần nào là bài tập hiện đại (thở hộp, 4–7–8, co–thả cơ sàn chậu, thở cơ hoành). Không gán bài hiện đại cho sách cổ.
+Mỗi bài ghi rõ nguồn theo cách tập dưỡng sinh, khí công truyền thống hoặc bài tập thở hiện đại. Nhịp đếm giây là cách diễn giải của trang này.
 
 ## Chạy offline
 
