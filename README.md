@@ -1,6 +1,6 @@
-# Tập Thở
+# Tập Thở &amp; Yoga
 
-Trang HTML tập thở tiếng Việt, tự chứa trong một file `index.html` (không thư viện ngoài, mở offline được).
+Trang HTML tập thở và yoga tiếng Việt, tự chứa trong một file `index.html` (không thư viện ngoài, mở offline được; voice dùng giọng đọc của trình duyệt).
 
 Live: https://vinhhsk.io.vn/Tap-Tho/
 
@@ -15,7 +15,7 @@ Live: https://vinhhsk.io.vn/Tap-Tho/
 - Lịch sử, số buổi hôm nay, ngày liên tiếp (streak) lưu bằng localStorage
 - Hỗ trợ `prefers-reduced-motion`
 
-## Bài tập
+## Bài tập thở
 
 1. Thở đan điền 5–6 (hít 5 giây, thở 6 giây)
 2. Thở chậm 6 hơi/phút (5–5)
@@ -27,6 +27,12 @@ Live: https://vinhhsk.io.vn/Tap-Tho/
 8. Thổ nạp thu công 30 hơi
 
 Mỗi bài ghi rõ nguồn theo cách tập dưỡng sinh, khí công truyền thống hoặc bài tập thở hiện đại. Nhịp đếm giây là cách diễn giải của trang này.
+
+## Góc Yoga
+
+- Bài 1: Yoga toàn thân, giãn và khỏe — khoảng 24 phút, 51 bước, đếm ngược từng tư thế, bước trước/bước sau, tạm dừng/tiếp tục, hình minh họa nét đơn giản vẽ mới.
+- Lời dẫn voice tiếng Việt bằng giọng đọc của trình duyệt (`vi-VN`), tự chọn giọng tiếng Việt nếu máy có, bật/tắt và chỉnh tốc độ đọc được; máy không có giọng tiếng Việt thì vẫn hiện đầy đủ chữ lời dẫn.
+- Bản chuyển thể tiếng Việt theo trình tự của bài “20 Min Full Body Yoga | Daily Stretch &amp; Strength Flow” của kênh Yoga With Tim: https://www.youtube.com/watch?v=KH4wsnPdti0 — lời dẫn được viết lại, không phải bản dịch nguyên văn; thời gian từng bước là ước lượng theo mốc của bài gốc.
 
 ## Chạy offline
 

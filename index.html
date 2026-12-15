@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tập Thở — đếm hơi, dẫn khí, thu công</title>
-<meta name="description" content="Trang tập thở tiếng Việt có đếm giây từng pha, đếm vòng, vòng tròn phình–xẹp đồng bộ: thở đan điền 5–6, thở hộp, 4–7–8, tiểu chu thiên, co–thả cơ sàn chậu, thổ nạp 30 hơi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌿%3C/text%3E%3C/svg%3E">
+<title>Tập Thở &amp; Yoga — đếm hơi, dẫn khí, yoga toàn thân</title>
+<meta name="description" content="Trang tập thở và yoga tiếng Việt có đếm giây từng pha, đếm vòng, vòng tròn phình–xẹp đồng bộ, góc Yoga với lời dẫn voice tiếng Việt: thở đan điền 5–6, thở hộp, 4–7–8, tiểu chu thiên, co–thả cơ sàn chậu, thổ nạp 30 hơi, yoga toàn thân.">
 <style>
 :root{--bg:#f4f6f3;--card:#fff;--ink:#20302a;--muted:#65766d;--line:#dde6df;--accent:#2f7d5c;--accent2:#e7f2ec;--warn:#fff7e8;--radius:20px}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -56,18 +57,40 @@ h1{font-size:clamp(28px,5vw,42px);margin:0 0 6px;letter-spacing:-.02em}
 .safety{background:var(--warn);border-radius:14px;padding:12px 16px;margin-top:12px;font-size:14px}
 .done{text-align:center;font-weight:800;color:var(--accent);min-height:26px;margin-top:10px}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px}
+.tabs{display:flex;gap:8px;justify-content:center;margin:18px 0 2px}
+.tab{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:11px 28px;font-weight:800;min-height:48px;font-size:16px}
+.tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.posebox{height:180px;display:flex;align-items:center;justify-content:center;background:var(--accent2);border-radius:16px;margin:6px 0 12px}
+.posebox svg{height:164px;max-width:92%}
+.posebox .ln{stroke:var(--accent);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.posebox .hd{fill:var(--accent)}
+.posebox .gnd{stroke:#b9cdc2;stroke-width:4;stroke-linecap:round}
+.yogatitle{font-size:23px;font-weight:800;min-height:34px}
+.yogacount{font-size:56px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.narration{background:var(--accent2);border-radius:14px;padding:12px 16px;margin:12px 0;text-align:left;font-size:15px}
+.progress{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:12px 0}
+.progress i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px}
+.nextstep{color:var(--muted);font-size:14px;min-height:22px}
+select{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:6px 8px;background:#fff}
+.steplist{max-height:300px;overflow:auto;font-size:14px}
+.steplist li{padding:2px 0}
+.steplist li.now{font-weight:800;color:var(--accent)}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.disc{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-<h1>🌿 Tập Thở</h1>
-<p class="sub">Đếm giây từng pha, đếm vòng, vòng tròn phình–xẹp theo hơi thở. Chọn một bài và tập ngay trong một màn hình.</p>
+<h1>🌿 Tập Thở &amp; Yoga</h1>
+<p class="sub">Đếm giây từng pha, đếm vòng, vòng tròn phình–xẹp theo hơi thở. Góc Yoga có lời dẫn voice tiếng Việt. Chọn một bài và tập ngay trong một màn hình.</p>
 <div class="stats">
 <div class="stat"><b id="stToday">0</b><span>buổi hôm nay</span></div>
 <div class="stat"><b id="stStreak">0</b><span>ngày liên tiếp</span></div>
 <div class="stat"><b id="stTotal">0</b><span>phút đã tập</span></div>
+</div>
+<div class="tabs" role="group" aria-label="Chọn góc tập">
+<button class="tab" id="tabBreath" aria-pressed="true">🌬️ Tập thở</button>
+<button class="tab" id="tabYoga" aria-pressed="false">🧘 Yoga</button>
 </div>
 </header>
 
@@ -106,6 +129,57 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px}
 <ol id="infoSteps"></ol>
 <div class="safety"><strong>Lưu ý an toàn:</strong> <span id="infoSafety"></span></div>
 <div class="source"><strong>Nguồn của bài này</strong><br><span id="infoSource"></span></div>
+</article>
+</div>
+</section>
+
+<section id="yogaHome" class="hidden" aria-label="Góc Yoga">
+<div class="grid">
+<button class="card" id="yogaCard"><span class="tag">Yoga · Toàn thân</span><h2>Bài 1: Yoga toàn thân, giãn và khỏe</h2><p>Khởi động ngồi, chuỗi đứng hai bên, thăng bằng cây, chùng cao vặn mình, giãn hông và gập người trên sàn, kết thúc bằng ngồi yên và nằm thư giãn.</p><div class="rhythm">Khoảng 24 phút · 51 bước · voice tiếng Việt</div></button>
+</div>
+<p class="sub" style="margin-top:16px">Chuẩn bị một tấm thảm, khoảng trống vừa một sải tay, và một bức tường gần đó để vịn khi thăng bằng nếu cần.</p>
+</section>
+
+<section id="yogaPractice" class="hidden" aria-label="Màn hình tập yoga">
+<button class="back" id="yogaBackBtn">← Góc Yoga</button>
+<div class="practice">
+<div class="panel stage">
+<div class="posebox" id="yogaPose" aria-hidden="true"></div>
+<div class="yogatitle" id="yogaTitle">Sẵn sàng</div>
+<div class="yogacount" id="yogaCount">–</div>
+<div class="narration" id="yogaSay">Bấm Bắt đầu, lời dẫn tiếng Việt sẽ đọc từng bước. Bạn cũng có thể tắt voice và đọc chữ tại đây.</div>
+<div class="meta"><span id="yogaStepMeta">Bước 0/51</span><span id="yogaElapsed">Đã tập 0:00</span><span id="yogaRemain">Còn lại 0:00</span></div>
+<div class="progress"><i id="yogaBar"></i></div>
+<div class="nextstep" id="yogaNext"></div>
+<div class="controls">
+<button class="btn secondary" id="yogaPrevBtn">⏮ Bước trước</button>
+<button class="btn" id="yogaStartBtn">▶ Bắt đầu</button>
+<button class="btn secondary" id="yogaNextBtn">Bước sau ⏭</button>
+<button class="btn secondary" id="yogaResetBtn">↺ Làm lại</button>
+</div>
+<div class="toggles">
+<label><input type="checkbox" id="voiceToggle" checked> Voice tiếng Việt</label>
+<label>Tốc độ đọc <select id="voiceRate"><option value="0.85">Chậm</option><option value="0.95" selected>Vừa</option><option value="1.1">Nhanh</option></select></label>
+</div>
+<div class="nextstep" id="voiceNote"></div>
+<div class="done" id="yogaDone" role="status"></div>
+</div>
+
+<article class="panel info">
+<span class="tag">Yoga · Toàn thân</span>
+<h2>Bài 1: Yoga toàn thân, giãn và khỏe</h2>
+<p>Bài tập toàn thân nhịp vừa: khởi động, chuỗi đứng, thăng bằng, sức mạnh nhẹ, giãn hông và lưng, rồi thư giãn. Phù hợp tập hằng ngày khi cơ thể đang khỏe; giảm độ sâu của tư thế bất cứ lúc nào thấy căng quá.</p>
+<h3>Trước khi tập</h3>
+<ul>
+<li>Trải thảm, để sẵn nước uống, mặc đồ co giãn.</li>
+<li>Đau nhói, chóng mặt hoặc khó thở thì dừng lại, ngồi hoặc nằm nghỉ.</li>
+<li>Đau cổ tay, vai, gối hoặc lưng: hạ gối, giảm biên độ, hoặc bỏ qua bước đó bằng nút Bước sau.</li>
+<li>Đang mang thai, mới phẫu thuật, hoặc có bệnh nền: hỏi ý kiến bác sĩ trước khi tập theo bài này.</li>
+</ul>
+<div class="safety"><strong>Lưu ý an toàn:</strong> Giữ hơi thở đều, không nín thở khi giữ tư thế. Căng nhẹ là được, đau là tín hiệu dừng.</div>
+<h3>Các bước trong bài</h3>
+<ol class="steplist" id="yogaStepList"></ol>
+<div class="source"><strong>Nguồn của bài này</strong><br>Bản chuyển thể tiếng Việt theo trình tự của bài “20 Min Full Body Yoga | Daily Stretch &amp; Strength Flow” của kênh Yoga With Tim: <a href="https://www.youtube.com/watch?v=KH4wsnPdti0" target="_blank" rel="noopener">xem bài gốc trên YouTube</a>. Lời dẫn tiếng Việt tại đây được viết lại, không phải bản dịch nguyên văn; thời gian từng bước là ước lượng theo mốc của bài gốc.</div>
 </article>
 </div>
 </section>
@@ -211,7 +285,7 @@ function buzz(){if($("vibrateToggle").checked&&navigator.vibrate)navigator.vibra
 function renderHome(){
  $("grid").innerHTML=EXERCISES.map(e=>
   `<button class="card" data-id="${e.id}"><span class="tag ${e.tagClass}">${e.tag}</span><h2>${e.title}</h2><p>${e.desc}</p><div class="rhythm">${e.rhythm}</div></button>`).join("");
- document.querySelectorAll(".card").forEach(c=>c.onclick=()=>openExercise(c.dataset.id));
+ document.querySelectorAll("#grid .card").forEach(c=>c.onclick=()=>openExercise(c.dataset.id));
 }
 function setupTotals(){
  cycleSec=current.phases.reduce((a,p)=>a+p.sec,0);
@@ -231,7 +305,7 @@ function openExercise(id){
 function renderChips(){
  $("chips").innerHTML=current.options.map((o,i)=>
   `<button class="chip" data-i="${i}" aria-pressed="${i===optIndex}">${o[0]}</button>`).join("");
- document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
+ document.querySelectorAll("#chips .chip").forEach(c=>c.onclick=()=>{
   if(state==="running"||state==="paused")return;
   optIndex=+c.dataset.i;renderChips();reset();
  });
@@ -301,6 +375,198 @@ $("resetBtn").onclick=()=>{if(state==="running"||state==="paused")saveSession(el
 $("backBtn").onclick=()=>{stopTimer();state="idle";$("practice").classList.add("hidden");$("home").classList.remove("hidden");renderStats();window.scrollTo({top:0})};
 document.addEventListener("keydown",e=>{
  if(e.code==="Space"&&current&&!$("practice").classList.contains("hidden")&&e.target.tagName!=="INPUT"){e.preventDefault();startPause()}
+});
+// ---------- Góc Yoga ----------
+const Y=(title,sec,pose,say)=>({title,sec,pose,say});
+const YOGA_STEPS=[
+Y("Ngồi yên, thở chậm",30,"seated","Ngồi thoải mái, lưng thẳng, hai tay chắp trước ngực. Nhắm mắt lại, hít vào thật chậm, cảm nhận lồng ngực mở ra. Thở ra dài và êm. Thêm một hơi nữa như vậy."),
+Y("Nghiêng người sang phải",20,"side","Đặt tay trái xuống thảm, tay phải vươn lên cao rồi nghiêng người sang phải. Giãn dài bên trái của thân, thở đều."),
+Y("Nghiêng người sang trái",20,"side","Đổi bên. Tay phải xuống thảm, tay trái vươn lên, nghiêng người sang trái. Thả lỏng vai và cổ."),
+Y("Ngồi vặn mình sang phải",20,"twist","Về giữa, hít vào vươn dài cột sống. Thở ra, vặn mình sang phải, mắt nhìn qua vai phải."),
+Y("Ngồi vặn mình sang trái",20,"twist","Về giữa, hít vào. Thở ra, vặn mình sang trái. Giữ hơi thở êm và đều."),
+Y("Mèo – bò",30,"table","Chống hai tay, hai gối thành tư thế bốn điểm. Thở ra, cuộn lưng lên như con mèo. Hít vào, võng lưng nhẹ, mở ngực nhìn về trước. Lặp lại chậm rãi ba vòng."),
+Y("Chùng chân thấp, nghiêng phải",25,"lunge","Bước chân phải lên trước, hai tay đặt trên gối phải, thân dựng thẳng. Giơ hai tay lên, rồi nghiêng người sang phải, giãn dài bên trái."),
+Y("Chó úp mặt",15,"dog","Hạ hai tay xuống thảm, bước chân phải ra sau, đẩy hông lên cao thành chó úp mặt. Gót chân hướng xuống thảm, lưng kéo dài."),
+Y("Chùng chân thấp, nghiêng trái",25,"lunge","Bước chân trái lên trước, tay đặt trên gối trái, thân dựng thẳng. Giơ tay lên, nghiêng người sang trái, thở đều."),
+Y("Chó úp mặt hoặc em bé",20,"child","Về chó úp mặt vài hơi. Nếu cổ tay hoặc vai khó chịu, hạ gối ngồi về gót chân, trán hướng xuống thảm trong tư thế em bé."),
+Y("Cuộn người đứng dậy",20,"standing","Đi hai tay về phía chân, gập người thả lỏng. Cuộn người lên thật chậm, đứng thẳng, chắp tay trước ngực, thở chậm một hơi."),
+Y("Khởi động vai",30,"shoulder","Thở ra, đưa hai tay ra trước, lưng trên tròn lại. Hít vào, kéo hai khuỷu tay ra sau, mở ngực. Lặp lại theo hơi thở, chậm và đều."),
+Y("Tay lên, gập người",20,"fold","Hít vào, hai tay vươn lên cao. Thở ra, gập người về trước, rồi nâng lưng phẳng, tay chống cẳng chân, kéo dài cột sống."),
+Y("Chùng thấp, mở ngực",25,"lunge","Bước chân trái ra sau, chùng thấp, hai tay vươn lên. Gập hai khuỷu tay mở ngực, ngẩng nhẹ. Rồi duỗi tay lên lại."),
+Y("Chó úp mặt",15,"dog","Hạ tay xuống, về chó úp mặt. Đẩy hông lên cao, thả lỏng cổ và vai."),
+Y("Rắn hổ mang",15,"cobra","Hạ hai gối, hạ ngực và cằm xuống thảm, rồi trượt người lên rắn hổ mang. Khuỷu tay hơi cong, vai xa tai, thở đều."),
+Y("Chó úp mặt, nâng chân trái",20,"dog","Đẩy về chó úp mặt. Nâng chân trái lên sau, hông giữ cân bằng, chân trụ vững."),
+Y("Chùng thấp chân trái trước",25,"lunge","Bước chân trái lên trước giữa hai tay, chùng thấp, hai tay vươn lên. Gập khuỷu tay mở ngực, rồi duỗi tay lên."),
+Y("Gập người, đứng dậy",20,"standing","Hạ tay, bước chân phải lên, gập người thả lỏng. Cuộn người đứng dậy, tay vươn lên cao."),
+Y("Tay lên, gập người",20,"fold","Thở ra, gập người về trước. Nâng lưng phẳng, kéo dài từ hông tới đỉnh đầu."),
+Y("Chùng thấp, mở ngực",25,"lunge","Bước chân phải ra sau, chùng thấp, hai tay vươn lên. Gập khuỷu tay mở ngực, rồi duỗi tay lên lại."),
+Y("Chó úp mặt",15,"dog","Hạ tay xuống, về chó úp mặt, thở chậm và sâu."),
+Y("Rắn hổ mang",15,"cobra","Hạ gối, hạ ngực và cằm, trượt lên rắn hổ mang. Mở ngực, thả lỏng vai."),
+Y("Chó úp mặt, nâng chân phải",20,"dog","Về chó úp mặt, nâng chân phải lên sau. Giữ hông cân, thở đều."),
+Y("Chùng thấp chân phải trước",25,"lunge","Bước chân phải lên trước, chùng thấp, hai tay vươn lên. Gập khuỷu tay mở ngực, rồi duỗi tay lên."),
+Y("Gập người, đứng dậy",20,"standing","Hạ tay, bước chân trái lên, gập người. Cuộn người đứng thẳng, chắp tay trước ngực."),
+Y("Thăng bằng cây, chân trái trụ",45,"tree","Đứng vững trên chân trái. Đặt gót chân phải vào cổ chân trái, hoặc cao hơn nếu vững, tránh ép vào đầu gối. Chắp tay, mắt nhìn một điểm cố định. Vững rồi thì giơ tay lên. Cần thì vịn tường."),
+Y("Thăng bằng cây, chân phải trụ",45,"tree","Đổi bên, đứng trên chân phải, chân trái đặt vào cổ chân hoặc cao hơn. Chắp tay, thở đều. Vững rồi giơ tay lên cao."),
+Y("Ghế, tấm ván, hạ người",35,"plank","Vào tư thế ghế, tay vươn lên, hông ngồi xuống sau. Gập người, lưng phẳng, bước ra sau thành tấm ván. Hạ người xuống một lần, hạ gối nếu cần, rồi đẩy lên."),
+Y("Chùng cao chân phải",30,"lunge","Về chó úp mặt, bước chân phải lên trước, gót sau nhấc cao, chùng sâu, tay vươn lên. Ngả ngực qua gối trước, hai tay đưa ra sau. Rồi đưa tay ra trước hình chữ Y, giữ thấp và vững."),
+Y("Vặn mở bên phải",25,"twist","Chống tay trái xuống thảm, tay phải vươn lên trời, vặn mở ngực sang phải. Mắt nhìn theo tay trên, thở đều."),
+Y("Tấm ván, chó úp mặt",15,"plank","Hạ tay xuống, về tấm ván, hạ người nhẹ nhàng, rồi đẩy hông lên chó úp mặt, nghỉ vài hơi."),
+Y("Chùng cao chân trái",30,"lunge","Bước chân trái lên trước, gót sau nhấc, chùng sâu, tay vươn lên. Ngả ngực qua gối trước, tay đưa ra sau. Rồi tay ra trước hình chữ Y, giữ vững."),
+Y("Vặn mở bên trái",25,"twist","Chống tay phải xuống, tay trái vươn lên, vặn mở ngực sang trái. Thở chậm, không ép sâu."),
+Y("Về đứng thẳng",35,"standing","Về tấm ván, hạ người, lên rắn hổ mang hoặc chó úp mặt. Bước lên đầu thảm, lưng phẳng, gập người, vào tư thế ghế, rồi đứng thẳng."),
+Y("Ghế, tấm ván, hạ người",35,"plank","Vòng hai. Tư thế ghế, gập người, lưng phẳng, bước ra tấm ván, hạ người xuống, lên chó úp mặt."),
+Y("Chùng cao chân phải",30,"lunge","Bước chân phải lên, chùng cao, tay vươn lên. Ngả ngực qua gối, tay ra sau, rồi tay chữ Y ra trước. Giữ chân sau khoẻ, hơi thở đều."),
+Y("Vặn mở bên phải",25,"twist","Tay trái chống sàn, tay phải lên trời, vặn mở sang phải."),
+Y("Tấm ván, chó úp mặt",15,"plank","Về tấm ván, hạ người chậm, rắn hổ mang nhẹ, rồi chó úp mặt."),
+Y("Chùng cao chân trái",30,"lunge","Bước chân trái lên, chùng cao, tay vươn lên. Ngả ngực, tay ra sau, rồi tay chữ Y. Giữ thấp, thở đều."),
+Y("Vặn mở bên trái",25,"twist","Tay phải chống sàn, tay trái lên trời, vặn mở sang trái."),
+Y("Chó úp mặt, nghỉ",30,"dog","Về tấm ván, hạ người, lên chó úp mặt. Hạ gối xuống thảm, ngồi lại, thở chậm vài hơi."),
+Y("Giãn hông bên phải",65,"pigeon","Đưa cẳng chân phải ra trước, chân trái duỗi thẳng ra sau, hông hướng về trước. Ngồi thẳng hoặc gập người xuống nếu thoải mái. Khó quá thì ngồi xếp chân, gập người về trước. Thả lỏng và thở sâu."),
+Y("Giãn hông bên trái",65,"pigeon","Đổi bên, cẳng chân trái ra trước, chân phải duỗi sau. Thả lỏng hông, thở chậm. Căng nhẹ là được, đau thì giảm độ sâu."),
+Y("Ngồi vặn mình sang phải",25,"twist","Ngồi xuống, đặt chân phải qua gối trái, vặn mình sang phải. Tay chống sau lưng, ngực mở, thở đều."),
+Y("Ngồi vặn mình sang trái",25,"twist","Đổi bên, chân trái qua gối phải, vặn mình sang trái. Giữ lưng dài."),
+Y("Gập người, chân phải duỗi",50,"seatfold","Duỗi chân phải, gót chân trái kéo vào gần người. Ngồi thẳng, hít vào vươn dài, thở ra gập người về phía chân phải. Chạm được bàn chân là tuỳ chọn, không cần cố."),
+Y("Gập người, chân trái duỗi",55,"seatfold","Đổi bên, duỗi chân trái, chân phải co vào. Vươn dài cột sống rồi gập người về trước, thả lỏng cổ và vai, thở sâu."),
+Y("Ngồi yên, thở chậm",45,"meditate","Ngồi xếp chân thoải mái, lưng thẳng, hai tay đặt nhẹ trên gối. Nhắm mắt, thở chậm và êm, cảm nhận toàn thân lắng xuống."),
+Y("Nằm thư giãn",90,"lie","Nằm ngửa, hai chân thả lỏng, hai tay xuôi theo thân, lòng bàn tay ngửa lên. Thả lỏng từng phần cơ thể, thở tự nhiên. Đây là phần thư giãn cuối bài."),
+Y("Ngồi dậy, kết thúc",20,"seated","Co hai gối, lăn người sang một bên, chống tay ngồi dậy thật chậm. Chắp tay trước ngực, hít một hơi sâu. Bài tập kết thúc, cảm ơn bạn đã tập cùng.")
+];
+const POSE_SVG={
+seated:'<circle class="hd" cx="100" cy="30" r="11"/><path class="ln" d="M100 42 V84 M100 56 L70 90 M100 56 L130 90 M100 84 L56 112 M100 84 L144 112 M56 112 H144"/>',
+side:'<circle class="hd" cx="84" cy="28" r="11"/><path class="ln" d="M90 40 L104 84 M96 50 L70 18 M96 54 L132 92 M104 84 L58 112 M104 84 L146 112 M58 112 H146"/>',
+twist:'<circle class="hd" cx="100" cy="30" r="11"/><path class="ln" d="M100 42 V84 M100 56 L136 72 M100 56 L66 96 M100 84 L56 112 M100 84 L144 112 M56 112 H144"/>',
+table:'<circle class="hd" cx="52" cy="52" r="11"/><path class="ln" d="M62 58 H138 M70 58 V104 M128 58 L118 104 H142 M40 118 H168"/>',
+lunge:'<circle class="hd" cx="104" cy="22" r="11"/><path class="ln" d="M102 34 L96 72 M100 44 L82 12 M100 44 L120 12 M96 72 L70 88 L70 118 M96 72 L140 102 L162 118 M36 122 H176"/>',
+dog:'<circle class="hd" cx="58" cy="86" r="11"/><path class="ln" d="M66 78 L112 38 L150 112 M112 38 L92 112 M36 118 H176"/>',
+standing:'<circle class="hd" cx="100" cy="24" r="11"/><path class="ln" d="M100 36 V80 M100 48 L76 14 M100 48 L124 14 M100 80 L84 120 M100 80 L116 120 M52 124 H148"/>',
+shoulder:'<circle class="hd" cx="100" cy="24" r="11"/><path class="ln" d="M100 36 V80 M100 48 H58 M100 48 H142 M100 80 L84 120 M100 80 L116 120 M52 124 H148"/>',
+fold:'<circle class="hd" cx="66" cy="72" r="11"/><path class="ln" d="M74 64 L112 52 M80 68 L66 104 M112 52 L104 120 M112 52 L126 120 M56 124 H160"/>',
+cobra:'<circle class="hd" cx="56" cy="48" r="11"/><path class="ln" d="M62 58 L86 96 L150 108 M70 66 L64 104 M36 118 H176"/>',
+tree:'<circle class="hd" cx="100" cy="20" r="11"/><path class="ln" d="M100 32 V76 M100 42 L80 10 M100 42 L120 10 M100 76 V122 M100 76 L128 94 L104 104 M56 126 H144"/>',
+chair:'<circle class="hd" cx="82" cy="26" r="11"/><path class="ln" d="M88 38 L104 70 M90 46 L64 16 M90 46 L96 12 M104 70 L76 92 L82 122 M104 70 L118 94 L118 122 M44 126 H156"/>',
+plank:'<circle class="hd" cx="46" cy="48" r="11"/><path class="ln" d="M54 56 L142 86 M62 60 L58 104 M142 86 L164 112 M36 118 H180"/>',
+pigeon:'<circle class="hd" cx="92" cy="30" r="11"/><path class="ln" d="M92 42 V82 M92 54 L72 92 M92 54 L112 92 M92 82 L58 104 H92 M92 82 L156 108 M36 118 H180"/>',
+seatfold:'<circle class="hd" cx="72" cy="48" r="11"/><path class="ln" d="M80 56 L104 88 M84 64 L126 96 M104 88 H168 M104 88 L72 110 M40 118 H180"/>',
+meditate:'<circle class="hd" cx="100" cy="30" r="11"/><path class="ln" d="M100 42 V84 M100 56 L64 86 M100 56 L136 86 M100 84 L52 110 M100 84 L148 110 M52 110 H148"/>',
+lie:'<circle class="hd" cx="42" cy="102" r="11"/><path class="ln" d="M54 106 H128 M70 106 L96 118 M128 106 L168 112 M128 106 L166 100 M28 122 H184"/>',
+child:'<circle class="hd" cx="58" cy="96" r="11"/><path class="ln" d="M68 90 L118 78 L146 108 M74 96 L44 110 M118 78 L132 112 M36 118 H176"/>'
+};
+const YOGA_STARTS=[];let YOGA_TOTAL=0;
+YOGA_STEPS.forEach(s=>{YOGA_STARTS.push(YOGA_TOTAL);YOGA_TOTAL+=s.sec});
+let yogaState="idle",yogaElapsedBefore=0,yogaStartStamp=0,yogaRaf=0,yogaLastStep=-1;
+function yogaPoseSVG(key){return '<svg viewBox="0 0 200 140" role="img" aria-label="Hình minh họa tư thế"><line class="gnd" x1="24" y1="126" x2="176" y2="126"/>'+(POSE_SVG[key]||POSE_SVG.seated)+'</svg>'}
+function viVoice(){if(!("speechSynthesis" in window))return null;const vs=speechSynthesis.getVoices();return vs.find(v=>/^vi/i.test(v.lang))||null}
+function voiceNoteUpdate(){
+ if(!("speechSynthesis" in window)){$("voiceNote").textContent="Trình duyệt này không hỗ trợ đọc voice; chữ lời dẫn vẫn hiện đầy đủ.";return}
+ $("voiceNote").textContent=viVoice()?"":"Máy chưa có giọng tiếng Việt, voice sẽ dùng giọng mặc định của máy; chữ lời dẫn vẫn hiện đầy đủ.";
+}
+function speakYoga(step){
+ if(!$("voiceToggle").checked||!("speechSynthesis" in window))return;
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(step.say);
+ u.lang="vi-VN";const v=viVoice();if(v)u.voice=v;
+ u.rate=parseFloat($("voiceRate").value)||0.95;u.pitch=1;
+ speechSynthesis.speak(u);voiceNoteUpdate();
+}
+function stopVoice(){if("speechSynthesis" in window)speechSynthesis.cancel()}
+function yogaElapsedNow(){return yogaState==="running"?yogaElapsedBefore+(performance.now()-yogaStartStamp)/1000:yogaElapsedBefore}
+function drawYoga(elapsed,forceSpeak){
+ elapsed=Math.max(0,Math.min(elapsed,YOGA_TOTAL));
+ let idx=YOGA_STEPS.length-1;
+ for(let i=0;i<YOGA_STEPS.length;i++){if(elapsed<YOGA_STARTS[i]+YOGA_STEPS[i].sec){idx=i;break}}
+ const step=YOGA_STEPS[idx],tIn=elapsed-YOGA_STARTS[idx];
+ if(idx!==yogaLastStep||forceSpeak){
+   yogaLastStep=idx;
+   $("yogaPose").innerHTML=yogaPoseSVG(step.pose);
+   $("yogaTitle").textContent=step.title;
+   $("yogaSay").textContent=step.say;
+   document.querySelectorAll("#yogaStepList li").forEach((li,i)=>li.classList.toggle("now",i===idx));
+   if(yogaState==="running")speakYoga(step);
+ }
+ $("yogaCount").textContent=yogaState==="done"?"✓":String(Math.ceil(step.sec-tIn));
+ $("yogaStepMeta").textContent="Bước "+(idx+1)+"/"+YOGA_STEPS.length;
+ $("yogaElapsed").textContent="Đã tập "+fmt(elapsed);
+ $("yogaRemain").textContent="Còn lại "+fmt(YOGA_TOTAL-elapsed);
+ $("yogaBar").style.width=(elapsed/YOGA_TOTAL*100)+"%";
+ $("yogaNext").textContent=idx+1<YOGA_STEPS.length?"Tiếp theo: "+YOGA_STEPS[idx+1].title:"Bước cuối của bài";
+ return idx;
+}
+function tickYoga(){
+ const e=yogaElapsedNow();
+ if(e>=YOGA_TOTAL){finishYoga();return}
+ drawYoga(e);yogaRaf=requestAnimationFrame(tickYoga);
+}
+function startPauseYoga(){
+ if(yogaState==="idle"||yogaState==="done"){
+   yogaElapsedBefore=0;yogaLastStep=-1;yogaState="running";
+   $("yogaDone").textContent="";yogaStartStamp=performance.now();
+   $("yogaStartBtn").textContent="⏸ Tạm dừng";drawYoga(0,true);tickYoga();
+   $("yogaPractice").scrollIntoView({block:"start"});
+ }else if(yogaState==="running"){
+   yogaElapsedBefore=yogaElapsedNow();yogaState="paused";
+   cancelAnimationFrame(yogaRaf);stopVoice();
+   $("yogaStartBtn").textContent="▶ Tiếp tục";drawYoga(yogaElapsedBefore);
+ }else if(yogaState==="paused"){
+   yogaState="running";yogaStartStamp=performance.now();
+   $("yogaStartBtn").textContent="⏸ Tạm dừng";drawYoga(yogaElapsedBefore,true);tickYoga();
+ }
+}
+function finishYoga(){
+ cancelAnimationFrame(yogaRaf);yogaState="done";yogaElapsedBefore=YOGA_TOTAL;
+ drawYoga(YOGA_TOTAL);$("yogaTitle").textContent="Hoàn thành 🎉";
+ $("yogaStartBtn").textContent="▶ Tập lại";
+ $("yogaDone").textContent="Xong bài yoga · "+fmt(YOGA_TOTAL)+". Giỏi lắm!";
+ if($("voiceToggle").checked&&"speechSynthesis" in window){
+   speechSynthesis.cancel();
+   const u=new SpeechSynthesisUtterance("Hoàn thành bài yoga. Giỏi lắm!");
+   u.lang="vi-VN";const v=viVoice();if(v)u.voice=v;speechSynthesis.speak(u);
+ }
+ const h=loadHist();h.push({day:todayKey(new Date()),sec:YOGA_TOTAL,ex:"yoga-1",at:Date.now()});
+ localStorage.setItem("tap-tho-history",JSON.stringify(h.slice(-500)));renderStats();
+}
+function resetYoga(){
+ cancelAnimationFrame(yogaRaf);stopVoice();yogaState="idle";yogaElapsedBefore=0;yogaLastStep=-1;
+ drawYoga(0);$("yogaTitle").textContent="Sẵn sàng";$("yogaCount").textContent="–";
+ $("yogaSay").textContent="Bấm Bắt đầu, lời dẫn tiếng Việt sẽ đọc từng bước. Bạn cũng có thể tắt voice và đọc chữ tại đây.";
+ $("yogaStepMeta").textContent="Bước 0/"+YOGA_STEPS.length;
+ $("yogaStartBtn").textContent="▶ Bắt đầu";$("yogaDone").textContent="";voiceNoteUpdate();
+}
+function jumpYoga(delta){
+ const e=yogaElapsedNow();let idx=drawYoga(e);
+ idx=Math.max(0,Math.min(YOGA_STEPS.length-1,idx+delta));
+ yogaElapsedBefore=YOGA_STARTS[idx]+0.01;yogaLastStep=-1;
+ if(yogaState==="done")yogaState="paused";
+ if(yogaState==="running")yogaStartStamp=performance.now();
+ $("yogaStartBtn").textContent=yogaState==="running"?"⏸ Tạm dừng":yogaState==="paused"?"▶ Tiếp tục":"▶ Bắt đầu";
+ drawYoga(yogaElapsedBefore,true);
+ if(yogaState==="running"){cancelAnimationFrame(yogaRaf);tickYoga()}
+}
+function showTab(which){
+ if(state==="running")startPause();
+ if(yogaState==="running")startPauseYoga();
+ $("tabBreath").setAttribute("aria-pressed",which==="breath");
+ $("tabYoga").setAttribute("aria-pressed",which==="yoga");
+ $("home").classList.toggle("hidden",which!=="breath");
+ $("yogaHome").classList.toggle("hidden",which!=="yoga");
+ $("practice").classList.add("hidden");$("yogaPractice").classList.add("hidden");
+ window.scrollTo({top:0});
+}
+$("tabBreath").onclick=()=>showTab("breath");
+$("tabYoga").onclick=()=>showTab("yoga");
+$("yogaCard").onclick=()=>{
+ $("yogaHome").classList.add("hidden");$("yogaPractice").classList.remove("hidden");
+ $("yogaStepList").innerHTML=YOGA_STEPS.map((s,i)=>"<li>"+s.title+" · "+s.sec+" giây</li>").join("");
+ resetYoga();window.scrollTo({top:0});
+};
+$("yogaBackBtn").onclick=()=>{if(yogaState==="running")startPauseYoga();stopVoice();$("yogaPractice").classList.add("hidden");$("yogaHome").classList.remove("hidden");renderStats();window.scrollTo({top:0})};
+$("yogaStartBtn").onclick=startPauseYoga;
+$("yogaResetBtn").onclick=resetYoga;
+$("yogaPrevBtn").onclick=()=>jumpYoga(-1);
+$("yogaNextBtn").onclick=()=>jumpYoga(1);
+$("voiceToggle").onchange=()=>{if(!$("voiceToggle").checked)stopVoice();else if(yogaState==="running")drawYoga(yogaElapsedNow(),true)};
+if("speechSynthesis" in window)speechSynthesis.onvoiceschanged=voiceNoteUpdate;
+document.addEventListener("keydown",e=>{
+ if(e.code==="Space"&&!$("yogaPractice").classList.contains("hidden")&&e.target===document.body){e.preventDefault();startPauseYoga()}
 });
 renderHome();renderStats();
 </script>
