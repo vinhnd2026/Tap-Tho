@@ -56,8 +56,16 @@ h1{font-size:clamp(38px,6vw,64px);line-height:1.04;margin:0;letter-spacing:-.035
 .btn{border:0;border-radius:999px;padding:13px 26px;font-weight:800;min-height:50px;background:linear-gradient(180deg,#27855f,var(--accent));color:#fff;font-size:16px;box-shadow:0 10px 24px rgba(31,111,78,.24)}
 .btn.secondary{background:var(--accent2);color:var(--accent)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.toggles{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:14px}
-.toggles label{display:flex;gap:6px;align-items:center;min-height:32px}
+.toggles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:14px}
+.toggles label{display:flex;flex:0 0 auto;white-space:nowrap;gap:9px;align-items:center;min-height:40px;padding:7px 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font-weight:700;cursor:pointer;transition:background .18s,color .18s,border-color .18s,box-shadow .18s;user-select:none}
+.toggles label:hover{border-color:#bcd8c8;box-shadow:0 6px 16px rgba(23,54,41,.08)}
+.toggles label:has(input[type="checkbox"]:checked){background:linear-gradient(180deg,#27855f,var(--accent));border-color:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(31,111,78,.22)}
+.toggles input[type="checkbox"]{appearance:none;-webkit-appearance:none;width:36px;height:20px;flex:none;margin:0;border-radius:999px;background:#d9e4dc;position:relative;cursor:pointer;transition:background .18s;outline:none}
+.toggles input[type="checkbox"]::before{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(23,54,41,.25);transition:transform .18s,background .18s}
+.toggles input[type="checkbox"]:checked{background:rgba(255,255,255,.35)}
+.toggles input[type="checkbox"]:checked::before{transform:translateX(16px);background:#fff}
+.toggles input[type="checkbox"]:focus-visible{box-shadow:0 0 0 3px rgba(47,125,92,.35)}
+.toggles select{border:1.5px solid var(--line);border-radius:999px;padding:5px 10px;background:#fff;color:var(--accent-dark);font-weight:700;cursor:pointer}
 .info h2{margin:0 0 4px;font-size:24px}
 .info-image{margin:14px 0 4px}
 .info-image img{width:100%;display:block;border-radius:18px;border:1px solid var(--line)}
@@ -108,6 +116,7 @@ select{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:6p
 .practice .info{display:flex;flex-direction:column}
 .practice .info .tag{align-self:flex-start}
 .breath-practice .stage{display:flex;flex-direction:column;justify-content:center}
+.breath-practice .stage>*{flex:none}
 .yoga-practice .stage{align-content:center}
 .practice .info .steplist{flex:1 1 0;min-height:220px}
 .practice .info .source{margin-top:auto}
@@ -137,7 +146,8 @@ body:has(#practice:not(.hidden)) .hero,body:has(#yogaPractice:not(.hidden)) .her
 .breath-practice .chip{padding:6px 12px;min-height:38px;font-size:14px}
 .breath-practice .controls{gap:6px;margin-top:8px}
 .breath-practice .btn{padding:10px 16px;min-height:44px;font-size:14.5px}
-.breath-practice .toggles{margin-top:8px;font-size:13px;gap:10px}
+.breath-practice .toggles{margin-top:8px;font-size:13px;gap:8px}
+.breath-practice .toggles label,.yoga-practice .toggles label{padding:6px 12px;min-height:38px}
 .breath-practice .info h2{font-size:20px}
 .yoga-practice{gap:12px}
 .yoga-practice .panel{padding:14px}
