@@ -80,6 +80,7 @@ footer{color:var(--muted);font-size:13px;margin-top:44px;padding-top:20px;border
 .tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .posebox{height:min(360px,86vw);display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:20px;margin:6px 0 10px;overflow:hidden}
 .posebox img{width:100%;height:100%;object-fit:contain;display:block}
+.posebox img.flip{transform:scaleX(-1)}
 .posebox .ln{stroke:#f4e3d3;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;fill:none;opacity:.9}
 .posebox .bd{stroke:#d99a76;stroke-width:17;stroke-linecap:round;stroke-linejoin:round;fill:none}
 .posebox .bd2{stroke:#c97f5f;stroke-width:15;stroke-linecap:round;stroke-linejoin:round;fill:none}
@@ -589,7 +590,7 @@ child:"cơ lưng, cơ vai, cơ mông"
 const YOGA_STARTS=[];let YOGA_TOTAL=0;
 YOGA_STEPS.forEach(s=>{YOGA_STARTS.push(YOGA_TOTAL);YOGA_TOTAL+=s.sec});
 let yogaState="idle",yogaElapsedBefore=0,yogaStartStamp=0,yogaRaf=0,yogaLastStep=-1;
-function yogaPoseImg(step){return '<img src="assets/'+step.pose+'.webp" alt="Hình giải phẫu cơ: '+step.title+'">'}
+function yogaPoseImg(step){const flipRight=["side","lunge","tree"].includes(step.pose);const flip=(flipRight?/phải/:/trái/).test(step.title)?' class="flip"':"";return '<img'+flip+' src="assets/'+step.pose+'.webp" alt="Hình giải phẫu cơ: '+step.title+'">'}
 function viVoice(){if(!("speechSynthesis" in window))return null;const vs=speechSynthesis.getVoices();return vs.find(v=>/^vi/i.test(v.lang))||null}
 function voiceNoteUpdate(){
  if(!("speechSynthesis" in window)){$("voiceNote").textContent="Trình duyệt này không hỗ trợ đọc voice; chữ lời dẫn vẫn hiện đầy đủ.";return}
