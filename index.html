@@ -7,20 +7,27 @@
 <title>Tập Thở &amp; Yoga — đếm hơi, dẫn khí, yoga toàn thân</title>
 <meta name="description" content="Trang tập thở và yoga tiếng Việt có đếm giây từng pha, đếm vòng, vòng tròn phình–xẹp đồng bộ, góc Yoga với lời dẫn voice tiếng Việt: thở đan điền 5–6, thở hộp, 4–7–8, tiểu chu thiên, co–thả cơ sàn chậu, thổ nạp 30 hơi, yoga toàn thân.">
 <style>
-:root{--bg:#f4f6f3;--card:#fff;--ink:#20302a;--muted:#65766d;--line:#dde6df;--accent:#2f7d5c;--accent2:#e7f2ec;--warn:#fff7e8;--radius:20px}
+:root{--bg:#f6f7f4;--card:#fff;--ink:#17251f;--muted:#66766d;--line:#e2e8e2;--accent:#1f6f4e;--accent-dark:#144c35;--accent2:#e8f3ec;--warn:#fff7e8;--radius:22px;--shadow:0 18px 45px rgba(23,54,41,.10),0 3px 12px rgba(23,54,41,.06)}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;background:radial-gradient(900px 480px at 85% -80px,#dcefe2 0,transparent 60%),radial-gradient(700px 420px at -120px 220px,#f3ead9 0,transparent 55%),var(--bg);color:var(--ink);line-height:1.6}
 a{color:var(--accent)}button{font:inherit;cursor:pointer}
-.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
-header{text-align:center;padding:18px 0 6px}
-h1{font-size:clamp(28px,5vw,42px);margin:0 0 6px;letter-spacing:-.02em}
+.wrap{max-width:1120px;margin:0 auto;padding:8px 20px 56px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(246,247,244,.86);backdrop-filter:blur(14px);border-bottom:1px solid rgba(226,232,226,.9)}
+.topbar-inner{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:900;font-size:19px;letter-spacing:-.02em;color:var(--accent-dark);white-space:nowrap}
+.hero{padding:44px 0 10px;text-align:left}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:800;color:var(--accent);margin:0 0 10px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:30px 0 4px}
+.section-head h2{font-size:26px;margin:0;letter-spacing:-.02em}
+.section-head p{margin:0;color:var(--muted);font-size:14px}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.04;margin:0;letter-spacing:-.035em;color:var(--accent-dark)}
 .sub{color:var(--muted);margin:0 auto;max-width:640px}
-.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0 4px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 16px;text-align:center;min-width:104px}
+.stats{display:flex;gap:10px;justify-content:flex-start;flex-wrap:wrap;margin:26px 0 4px}
+.stat{background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:16px;padding:10px 18px;text-align:left;min-width:118px;box-shadow:0 6px 20px rgba(23,54,41,.05)}
 .stat b{display:block;font-size:20px}.stat span{font-size:12px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-align:left;width:100%;transition:border-color .15s,transform .15s}
-.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:16px;margin-top:18px}
+.card{background:var(--card);border:1px solid rgba(226,232,226,.9);border-radius:var(--radius);padding:22px;text-align:left;width:100%;box-shadow:0 8px 26px rgba(23,54,41,.06);transition:border-color .18s,transform .18s,box-shadow .18s}
+.card:hover{border-color:#bcd8c8;transform:translateY(-3px);box-shadow:var(--shadow)}
 .card h2{font-size:18px;margin:8px 0 6px}.card p{margin:0;color:var(--muted);font-size:14px}
 .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:999px;background:var(--accent2);color:var(--accent)}
 .tag.modern{background:#eef0fa;color:#4a55a5}.tag.mixed{background:#fdf0e4;color:#9a5b1e}
@@ -29,7 +36,7 @@ h1{font-size:clamp(28px,5vw,42px);margin:0 0 6px;letter-spacing:-.02em}
 .back{background:none;border:0;color:var(--accent);font-weight:700;padding:8px 0;font-size:16px}
 .practice{display:grid;grid-template-columns:1fr;gap:18px;margin-top:6px}
 @media(min-width:860px){.practice{grid-template-columns:460px 1fr;align-items:start}}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.panel{background:var(--card);border:1px solid rgba(226,232,226,.9);border-radius:26px;padding:24px;box-shadow:var(--shadow)}
 .stage{text-align:center}
 .circlebox{position:relative;width:min(300px,78vw);aspect-ratio:1;margin:8px auto}
 .circlebox svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -46,7 +53,7 @@ h1{font-size:clamp(28px,5vw,42px);margin:0 0 6px;letter-spacing:-.02em}
 .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;min-height:44px}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
-.btn{border:0;border-radius:999px;padding:13px 26px;font-weight:800;min-height:50px;background:var(--accent);color:#fff;font-size:16px}
+.btn{border:0;border-radius:999px;padding:13px 26px;font-weight:800;min-height:50px;background:linear-gradient(180deg,#27855f,var(--accent));color:#fff;font-size:16px;box-shadow:0 10px 24px rgba(31,111,78,.24)}
 .btn.secondary{background:var(--accent2);color:var(--accent)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .toggles{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:14px}
@@ -56,14 +63,24 @@ h1{font-size:clamp(28px,5vw,42px);margin:0 0 6px;letter-spacing:-.02em}
 .source{background:var(--accent2);border-radius:14px;padding:14px 16px;margin-top:16px;font-size:14px}
 .safety{background:var(--warn);border-radius:14px;padding:12px 16px;margin-top:12px;font-size:14px}
 .done{text-align:center;font-weight:800;color:var(--accent);min-height:26px;margin-top:10px}
-footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px}
-.tabs{display:flex;gap:8px;justify-content:center;margin:18px 0 2px}
-.tab{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:11px 28px;font-weight:800;min-height:48px;font-size:16px}
+footer{color:var(--muted);font-size:13px;margin-top:44px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:999px;padding:5px}
+.tab{border:0;background:transparent;border-radius:999px;padding:9px 22px;font-weight:800;min-height:42px;font-size:15px;color:var(--muted)}
 .tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-.posebox{height:180px;display:flex;align-items:center;justify-content:center;background:var(--accent2);border-radius:16px;margin:6px 0 12px}
-.posebox svg{height:164px;max-width:92%}
-.posebox .ln{stroke:var(--accent);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}
-.posebox .hd{fill:var(--accent)}
+.posebox{height:252px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#f2f6f3,#e6efe9);border:1px solid var(--line);border-radius:20px;margin:6px 0 10px;overflow:hidden}
+.posebox svg{height:238px;max-width:96%}
+.posebox .ln{stroke:#f4e3d3;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;fill:none;opacity:.9}
+.posebox .bd{stroke:#d99a76;stroke-width:17;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.posebox .bd2{stroke:#c97f5f;stroke-width:15;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.posebox .mu{stroke:#b5342a;stroke-width:6.5;stroke-linecap:round;stroke-linejoin:round;fill:none;opacity:.92}
+.posebox .mu2{stroke:#38618f;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;fill:none;opacity:.88}
+.posebox .mu3{stroke:#e07a4a;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;fill:none;opacity:.95}
+.posebox .torso{fill:#cf7d5c}
+.posebox .torso2{fill:#a83a32;opacity:.88}
+.posebox .hair{fill:#4a3428}
+.muscles{font-size:13.5px;color:#7a3b2e;background:#fdf0e9;border:1px solid #f2d7c8;border-radius:12px;padding:8px 12px;margin:0 0 12px;text-align:left}
+.muscles b{color:#9c3327}
+.posebox .hd{fill:#e3aa86}
 .posebox .gnd{stroke:#b9cdc2;stroke-width:4;stroke-linecap:round}
 .yogatitle{font-size:23px;font-weight:800;min-height:34px}
 .yogacount{font-size:56px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
@@ -75,27 +92,32 @@ select{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:6p
 .steplist{max-height:300px;overflow:auto;font-size:14px}
 .steplist li{padding:2px 0}
 .steplist li.now{font-weight:800;color:var(--accent)}
+@media(max-width:640px){.topbar-inner{padding:10px 14px}.brand{font-size:16px}.tab{padding:8px 14px;font-size:14px}.hero{padding:30px 0 4px}.wrap{padding:4px 14px 44px}.panel{padding:18px}.section-head{flex-direction:column;align-items:flex-start;gap:2px}.stat{min-width:0;flex:1;padding:9px 12px}.stats{gap:8px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.disc{transition:none}}
 </style>
 </head>
 <body>
+<header class="topbar"><div class="topbar-inner">
+<div class="brand">🌿 Tập Thở &amp; Yoga</div>
+<nav class="tabs" role="group" aria-label="Chọn góc tập">
+<button class="tab" id="tabBreath" aria-pressed="true">Tập thở</button>
+<button class="tab" id="tabYoga" aria-pressed="false">Yoga</button>
+</nav>
+</div></header>
 <div class="wrap">
-<header>
-<h1>🌿 Tập Thở &amp; Yoga</h1>
-<p class="sub">Đếm giây từng pha, đếm vòng, vòng tròn phình–xẹp theo hơi thở. Góc Yoga có lời dẫn voice tiếng Việt. Chọn một bài và tập ngay trong một màn hình.</p>
+<section class="hero">
+<p class="eyebrow">Dưỡng sinh mỗi ngày</p>
+<h1>Thở chậm lại.<br>Khỏe lên mỗi ngày.</h1>
 <div class="stats">
 <div class="stat"><b id="stToday">0</b><span>buổi hôm nay</span></div>
 <div class="stat"><b id="stStreak">0</b><span>ngày liên tiếp</span></div>
 <div class="stat"><b id="stTotal">0</b><span>phút đã tập</span></div>
 </div>
-<div class="tabs" role="group" aria-label="Chọn góc tập">
-<button class="tab" id="tabBreath" aria-pressed="true">🌬️ Tập thở</button>
-<button class="tab" id="tabYoga" aria-pressed="false">🧘 Yoga</button>
-</div>
-</header>
+</section>
 
 <main>
-<section id="home" aria-label="Danh sách bài tập">
+<section id="home" aria-label="Danh sách bài tập thở">
+<div class="section-head"><h2>Bài tập thở</h2><p>8 bài · có đếm ngược và voice tiếng Việt</p></div>
 <div class="grid" id="grid"></div>
 </section>
 
@@ -115,9 +137,11 @@ select{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:6p
 <button class="btn secondary" id="resetBtn">↺ Làm lại</button>
 </div>
 <div class="toggles">
+<label><input type="checkbox" id="voiceBreathToggle" checked> 🔊 Voice tiếng Việt</label>
 <label><input type="checkbox" id="soundToggle" checked> Âm báo nhẹ</label>
 <label><input type="checkbox" id="vibrateToggle" checked> Rung khi đổi pha</label>
 </div>
+<div class="nextstep" id="voiceBreathNote"></div>
 <div class="done" id="doneMsg" role="status"></div>
 </div>
 
@@ -134,6 +158,7 @@ select{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:6p
 </section>
 
 <section id="yogaHome" class="hidden" aria-label="Góc Yoga">
+<div class="section-head"><h2>Góc Yoga</h2><p>Voice tiếng Việt · hình giải phẫu cơ</p></div>
 <div class="grid">
 <button class="card" id="yogaCard"><span class="tag">Yoga · Toàn thân</span><h2>Bài 1: Yoga toàn thân, giãn và khỏe</h2><p>Khởi động ngồi, chuỗi đứng hai bên, thăng bằng cây, chùng cao vặn mình, giãn hông và gập người trên sàn, kết thúc bằng ngồi yên và nằm thư giãn.</p><div class="rhythm">Khoảng 24 phút · 51 bước · voice tiếng Việt</div></button>
 </div>
@@ -145,6 +170,7 @@ select{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:6p
 <div class="practice">
 <div class="panel stage">
 <div class="posebox" id="yogaPose" aria-hidden="true"></div>
+<div class="muscles" id="yogaMuscles"></div>
 <div class="yogatitle" id="yogaTitle">Sẵn sàng</div>
 <div class="yogacount" id="yogaCount">–</div>
 <div class="narration" id="yogaSay">Bấm Bắt đầu, lời dẫn tiếng Việt sẽ đọc từng bước. Bạn cũng có thể tắt voice và đọc chữ tại đây.</div>
@@ -179,12 +205,11 @@ select{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:6p
 <div class="safety"><strong>Lưu ý an toàn:</strong> Giữ hơi thở đều, không nín thở khi giữ tư thế. Căng nhẹ là được, đau là tín hiệu dừng.</div>
 <h3>Các bước trong bài</h3>
 <ol class="steplist" id="yogaStepList"></ol>
-<div class="source"><strong>Nguồn của bài này</strong><br>Bản chuyển thể tiếng Việt theo trình tự của bài “20 Min Full Body Yoga | Daily Stretch &amp; Strength Flow” của kênh Yoga With Tim: <a href="https://www.youtube.com/watch?v=KH4wsnPdti0" target="_blank" rel="noopener">xem bài gốc trên YouTube</a>. Lời dẫn tiếng Việt tại đây được viết lại, không phải bản dịch nguyên văn; thời gian từng bước là ước lượng theo mốc của bài gốc.</div>
 </article>
 </div>
 </section>
 </main>
-<footer>Lịch sử tập lưu ngay trên trình duyệt của bạn (localStorage), không gửi đi đâu. Trang mở offline được sau khi tải về.</footer>
+<footer><span>🌿 Tập Thở &amp; Yoga</span><span>Lịch sử tập lưu ngay trên trình duyệt của bạn, không gửi đi đâu.</span></footer>
 </div>
 
 <script>
@@ -216,12 +241,12 @@ const EXERCISES=[
  safety:"Giữ 7 giây là dài: chóng mặt thì dừng ngay, ngồi/nằm yên và thở thường. Không tập khi lái xe.",
  source:"Bài tập thở hiện đại do bác sĩ Andrew Weil phổ biến.",
  phases:[P("Hít vào",4,"in"),P("Giữ hơi",7,"hold","Thả lỏng"),P("Thở ra",8,"out","Thở dài, êm")],options:[["4 vòng",4],["8 vòng",8],["12 vòng",12],["20 vòng",20]],mode:"cycles"},
-{id:"dem-1-10",title:"Đếm hơi thở 1–10",tag:"Hiện đại · chánh niệm",tagClass:"modern",rhythm:"Đếm 1 → 10 rồi quay lại",
- desc:"Thở tự nhiên, chỉ đếm từng hơi; số to ở giữa là số đếm.",purpose:"Rèn chú ý: biết mình đang ở hơi thứ mấy, lạc thì quay lại từ 1 không tự trách.",
- steps:["Thở tự nhiên, không điều khiển độ dài.","Mỗi hơi trọn (hít vào rồi thở ra) đếm một số: 1, 2, … 10.","Hết 10 thì quay lại 1. Mất dấu thì bắt đầu lại từ 1.","Vòng tròn chỉ gợi nhịp 4–4 giây; bạn có thể thở theo nhịp riêng."],
+{id:"dem-1-10",title:"Đếm ngược hơi thở",tag:"Hiện đại · chánh niệm",tagClass:"modern",rhythm:"Đếm ngược 10 → 1 rồi quay lại",
+ desc:"Thở tự nhiên, đếm ngược từng hơi; số to ở giữa đếm ngược theo giây.",purpose:"Rèn chú ý: đếm ngược từ 10 xuống 1, lạc thì quay lại từ 10 không tự trách.",
+ steps:["Thở tự nhiên, không điều khiển độ dài.","Mỗi hơi trọn (hít vào rồi thở ra) đếm ngược một số: 10, 9, … 1.","Hết 1 thì quay lại 10. Mất dấu thì bắt đầu lại từ 10.","Vòng tròn chỉ gợi nhịp 4–4 giây; bạn có thể thở theo nhịp riêng."],
  safety:"Không nín thở để chờ vòng tròn. Nhịp tự nhiên của bạn quan trọng hơn nhịp gợi ý.",
  source:"Bài tập chánh niệm hiện đại: thở tự nhiên và đếm từng hơi.",
- phases:[P("Hít vào",4,"in"),P("Thở ra",4,"out","Đếm hơi này")],options:[["10 hơi",10],["20 hơi",20],["30 hơi",30],["50 hơi",50]],mode:"cycles",countBreaths:true},
+ phases:[P("Hít vào",4,"in"),P("Thở ra",4,"out","Đếm ngược hơi này")],options:[["10 hơi",10],["20 hơi",20],["30 hơi",30],["50 hơi",50]],mode:"cycles",countBreaths:true},
 {id:"tieu-chu-thien",title:"Dẫn khí Tiểu chu thiên",tag:"Khí công",tagClass:"",rhythm:"8 điểm · 4 giây mỗi điểm",
  desc:"Đưa ý đi vòng Nhâm–Đốc: đan điền lên lưng, qua đỉnh đầu, xuống trước ngực.",purpose:"Tập ý thủ và dẫn khí theo vòng tiểu chu thiên.",
  steps:["Ngồi thẳng, thở bụng chậm, tự nhiên suốt bài.","Đưa ý lần lượt tới từng điểm hiện trên màn hình, mỗi điểm 4 giây.","Lên dọc sống lưng khi ý đi qua hội âm, vĩ lư, giáp tích, ngọc chẩm tới bách hội.","Xuống mặt trước cơ thể theo mạch Nhâm, trở về đan điền là trọn một vòng."],
@@ -281,6 +306,20 @@ function beep(freq){
  }catch(e){}
 }
 function buzz(){if($("vibrateToggle").checked&&navigator.vibrate)navigator.vibrate(40)}
+const NUM_VI={1:"một",2:"hai",3:"ba",4:"bốn",5:"năm",6:"sáu",7:"bảy",8:"tám",9:"chín",10:"mười"};
+let lastSpokenKey="";
+function speakBreath(text){
+ if(!$("voiceBreathToggle").checked||!("speechSynthesis" in window))return;
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);
+ u.lang="vi-VN";const v=viVoice();if(v)u.voice=v;u.rate=1.05;u.pitch=1;
+ speechSynthesis.speak(u);
+}
+function voiceBreathNoteUpdate(){
+ const el=$("voiceBreathNote");if(!el)return;
+ if(!("speechSynthesis" in window)){el.textContent="Trình duyệt này không hỗ trợ đọc voice.";return}
+ el.textContent=viVoice()?"":"Máy chưa có giọng tiếng Việt, voice sẽ dùng giọng mặc định của máy.";
+}
 
 function renderHome(){
  $("grid").innerHTML=EXERCISES.map(e=>
@@ -300,7 +339,7 @@ function openExercise(id){
  $("infoTitle").textContent=current.title;$("infoPurpose").textContent=current.purpose;
  $("infoSteps").innerHTML=current.steps.map(s=>`<li>${s}</li>`).join("");
  $("infoSafety").textContent=current.safety;$("infoSource").textContent=current.source;
- renderChips();reset();window.scrollTo({top:0});
+ renderChips();reset();voiceBreathNoteUpdate();window.scrollTo({top:0});
 }
 function renderChips(){
  $("chips").innerHTML=current.options.map((o,i)=>
@@ -318,11 +357,18 @@ function draw(elapsed){
  for(const p of current.phases){if(tInCycle<phaseStart+p.sec){phase=p;break}phaseStart+=p.sec}
  const tInPhase=tInCycle-phaseStart,phaseProgress=tInPhase/phase.sec;
  const key=cycleIdx+"-"+phase.label+"-"+phaseStart;
- if(state==="running"&&key!==lastPhaseKey&&lastPhaseKey!==""){beep(phase.type==="in"?740:phase.type==="out"?520:620);buzz()}
+ const remain=Math.max(1,Math.ceil(phase.sec-tInPhase));
+ if(state==="running"&&key!==lastPhaseKey){
+   if(lastPhaseKey!==""){beep(phase.type==="in"?740:phase.type==="out"?520:620);buzz()}
+   speakBreath(phase.label+", "+(NUM_VI[remain]||remain));
+   lastSpokenKey=key+"-"+remain;
+ }else if(state==="running"&&lastSpokenKey!==key+"-"+remain){
+   speakBreath(NUM_VI[remain]||String(remain));
+   lastSpokenKey=key+"-"+remain;
+ }
  lastPhaseKey=key;
  $("phase").textContent=state==="done"?"Hoàn thành 🎉":phase.label;
- $("count").textContent=state==="done"?"✓":
-   current.countBreaths?String((cycleIdx%10)+1):String(Math.ceil(phase.sec-tInPhase));
+ $("count").textContent=state==="done"?"✓":String(remain);
  $("hint").textContent=state==="done"?"Thở tự nhiên, nghỉ một chút":(phase.hint||"");
  $("mCycle").textContent=(current.countBreaths?"Hơi ":"Vòng ")+Math.min(totalCycles,cycleIdx+1)+"/"+totalCycles;
  $("mElapsed").textContent="Đã tập "+fmt(elapsed);
@@ -344,11 +390,11 @@ function tick(){
 function stopTimer(){cancelAnimationFrame(raf)}
 function startPause(){
  if(state==="idle"||state==="done"){
-   setupTotals();elapsedBefore=0;lastPhaseKey="";state="running";
+   setupTotals();elapsedBefore=0;lastPhaseKey="";lastSpokenKey="";state="running";
    $("doneMsg").textContent="";startStamp=performance.now();
    $("startBtn").textContent="⏸ Tạm dừng";beep(740);tick();
  }else if(state==="running"){
-   elapsedBefore+=(performance.now()-startStamp)/1000;state="paused";stopTimer();
+   elapsedBefore+=(performance.now()-startStamp)/1000;state="paused";stopTimer();stopVoice();lastPhaseKey="";lastSpokenKey="";
    $("startBtn").textContent="▶ Tiếp tục";draw(elapsedBefore);
  }else if(state==="paused"){
    state="running";startStamp=performance.now();
@@ -360,10 +406,11 @@ function finish(){
  $("startBtn").textContent="▶ Tập lại";
  $("doneMsg").textContent="Xong "+totalCycles+(current.countBreaths?" hơi":" vòng")+" · "+fmt(totalSec)+". Giỏi lắm!";
  beep(880);setTimeout(()=>beep(880),250);if(navigator.vibrate&&$("vibrateToggle").checked)navigator.vibrate([60,60,120]);
+ speakBreath("Hoàn thành. Giỏi lắm!");
  saveSession(totalSec);
 }
 function reset(){
- stopTimer();state="idle";elapsedBefore=0;lastPhaseKey="";
+ stopTimer();stopVoice();state="idle";elapsedBefore=0;lastPhaseKey="";lastSpokenKey="";
  setupTotals();draw(0);
  $("phase").textContent="Sẵn sàng";$("count").textContent="–";
  $("hint").textContent="Chọn thời lượng rồi bấm Bắt đầu";
@@ -371,8 +418,9 @@ function reset(){
  $("startBtn").textContent="▶ Bắt đầu";$("doneMsg").textContent="";
 }
 $("startBtn").onclick=startPause;
+$("voiceBreathToggle").onchange=()=>{if(!$("voiceBreathToggle").checked)stopVoice();else{lastPhaseKey="";lastSpokenKey="";voiceBreathNoteUpdate()}};
 $("resetBtn").onclick=()=>{if(state==="running"||state==="paused")saveSession(elapsedBefore+(state==="running"?(performance.now()-startStamp)/1000:0));reset()};
-$("backBtn").onclick=()=>{stopTimer();state="idle";$("practice").classList.add("hidden");$("home").classList.remove("hidden");renderStats();window.scrollTo({top:0})};
+$("backBtn").onclick=()=>{stopTimer();stopVoice();state="idle";$("practice").classList.add("hidden");$("home").classList.remove("hidden");renderStats();window.scrollTo({top:0})};
 document.addEventListener("keydown",e=>{
  if(e.code==="Space"&&current&&!$("practice").classList.contains("hidden")&&e.target.tagName!=="INPUT"){e.preventDefault();startPause()}
 });
@@ -432,24 +480,44 @@ Y("Nằm thư giãn",90,"lie","Nằm ngửa, hai chân thả lỏng, hai tay xu�
 Y("Ngồi dậy, kết thúc",20,"seated","Co hai gối, lăn người sang một bên, chống tay ngồi dậy thật chậm. Chắp tay trước ngực, hít một hơi sâu. Bài tập kết thúc, cảm ơn bạn đã tập cùng.")
 ];
 const POSE_SVG={
-seated:'<circle class="hd" cx="100" cy="30" r="11"/><path class="ln" d="M100 42 V84 M100 56 L70 90 M100 56 L130 90 M100 84 L56 112 M100 84 L144 112 M56 112 H144"/>',
-side:'<circle class="hd" cx="84" cy="28" r="11"/><path class="ln" d="M90 40 L104 84 M96 50 L70 18 M96 54 L132 92 M104 84 L58 112 M104 84 L146 112 M58 112 H146"/>',
-twist:'<circle class="hd" cx="100" cy="30" r="11"/><path class="ln" d="M100 42 V84 M100 56 L136 72 M100 56 L66 96 M100 84 L56 112 M100 84 L144 112 M56 112 H144"/>',
-table:'<circle class="hd" cx="52" cy="52" r="11"/><path class="ln" d="M62 58 H138 M70 58 V104 M128 58 L118 104 H142 M40 118 H168"/>',
-lunge:'<circle class="hd" cx="104" cy="22" r="11"/><path class="ln" d="M102 34 L96 72 M100 44 L82 12 M100 44 L120 12 M96 72 L70 88 L70 118 M96 72 L140 102 L162 118 M36 122 H176"/>',
-dog:'<circle class="hd" cx="58" cy="86" r="11"/><path class="ln" d="M66 78 L112 38 L150 112 M112 38 L92 112 M36 118 H176"/>',
-standing:'<circle class="hd" cx="100" cy="24" r="11"/><path class="ln" d="M100 36 V80 M100 48 L76 14 M100 48 L124 14 M100 80 L84 120 M100 80 L116 120 M52 124 H148"/>',
-shoulder:'<circle class="hd" cx="100" cy="24" r="11"/><path class="ln" d="M100 36 V80 M100 48 H58 M100 48 H142 M100 80 L84 120 M100 80 L116 120 M52 124 H148"/>',
-fold:'<circle class="hd" cx="66" cy="72" r="11"/><path class="ln" d="M74 64 L112 52 M80 68 L66 104 M112 52 L104 120 M112 52 L126 120 M56 124 H160"/>',
-cobra:'<circle class="hd" cx="56" cy="48" r="11"/><path class="ln" d="M62 58 L86 96 L150 108 M70 66 L64 104 M36 118 H176"/>',
-tree:'<circle class="hd" cx="100" cy="20" r="11"/><path class="ln" d="M100 32 V76 M100 42 L80 10 M100 42 L120 10 M100 76 V122 M100 76 L128 94 L104 104 M56 126 H144"/>',
-chair:'<circle class="hd" cx="82" cy="26" r="11"/><path class="ln" d="M88 38 L104 70 M90 46 L64 16 M90 46 L96 12 M104 70 L76 92 L82 122 M104 70 L118 94 L118 122 M44 126 H156"/>',
-plank:'<circle class="hd" cx="46" cy="48" r="11"/><path class="ln" d="M54 56 L142 86 M62 60 L58 104 M142 86 L164 112 M36 118 H180"/>',
-pigeon:'<circle class="hd" cx="92" cy="30" r="11"/><path class="ln" d="M92 42 V82 M92 54 L72 92 M92 54 L112 92 M92 82 L58 104 H92 M92 82 L156 108 M36 118 H180"/>',
-seatfold:'<circle class="hd" cx="72" cy="48" r="11"/><path class="ln" d="M80 56 L104 88 M84 64 L126 96 M104 88 H168 M104 88 L72 110 M40 118 H180"/>',
-meditate:'<circle class="hd" cx="100" cy="30" r="11"/><path class="ln" d="M100 42 V84 M100 56 L64 86 M100 56 L136 86 M100 84 L52 110 M100 84 L148 110 M52 110 H148"/>',
-lie:'<circle class="hd" cx="42" cy="102" r="11"/><path class="ln" d="M54 106 H128 M70 106 L96 118 M128 106 L168 112 M128 106 L166 100 M28 122 H184"/>',
-child:'<circle class="hd" cx="58" cy="96" r="11"/><path class="ln" d="M68 90 L118 78 L146 108 M74 96 L44 110 M118 78 L132 112 M36 118 H176"/>'
+seated:'<circle class="hd" cx="100" cy="28" r="12"/><path class="hair" d="M88 28a12 12 0 0 1 24 0l-4-8H92z"/><path class="torso" d="M87 42Q100 35 113 42L109 86Q100 93 91 86Z"/><path class="torso2" d="M94 46Q100 43 106 46L104 80Q100 84 96 80Z"/><path class="bd" d="M91 52L66 90M109 52L134 90"/><path class="mu2" d="M88 56L70 86M112 56L130 86"/><path class="bd2" d="M94 86L54 112M106 86L146 112"/><path class="mu" d="M92 88L62 108M108 88L138 108"/><path class="ln" d="M100 48V82M70 104h60"/>',
+side:'<circle class="hd" cx="80" cy="26" r="12"/><path class="hair" d="M68 26a12 12 0 0 1 24 0l-4-8H72z"/><path class="torso" d="M82 40Q96 38 106 48L110 86Q100 93 91 86Z"/><path class="torso2" d="M90 45Q99 45 103 52L104 80Q98 84 95 78Z"/><path class="bd" d="M92 48L64 14M104 56L136 92"/><path class="mu" d="M90 46L70 20"/><path class="mu2" d="M104 60L130 88"/><path class="bd2" d="M96 86L54 112M106 86L146 112"/><path class="mu" d="M94 88L62 108M108 88L138 108"/>',
+twist:'<circle class="hd" cx="100" cy="28" r="12"/><path class="hair" d="M88 28a12 12 0 0 1 24 0l-4-8H92z"/><path class="torso" d="M86 42Q102 34 114 44L108 86Q99 93 90 85Z"/><path class="torso2" d="M95 44L108 52L102 82L94 76Z"/><path class="bd" d="M92 52L138 72M108 52L64 94"/><path class="mu" d="M96 56L130 70"/><path class="mu2" d="M104 58L72 90"/><path class="bd2" d="M94 86L54 112M106 86L146 112"/><path class="mu3" d="M92 88L62 108M108 88L138 108"/>',
+table:'<circle class="hd" cx="48" cy="50" r="12"/><path class="hair" d="M36 50a12 12 0 0 1 24 0l-4-8H40z"/><path class="torso" d="M58 44Q100 34 140 48L136 68Q98 60 62 66Z"/><path class="torso2" d="M70 48Q102 42 130 52L128 62Q98 56 72 60Z"/><path class="bd" d="M70 60V106M128 62L116 104"/><path class="mu" d="M70 66V100"/><path class="mu2" d="M124 68L118 98"/><path class="bd2" d="M116 104h30"/><path class="mu3" d="M74 50Q102 44 128 52"/>',
+lunge:'<circle class="hd" cx="104" cy="20" r="12"/><path class="hair" d="M92 20a12 12 0 0 1 24 0l-4-8H96z"/><path class="torso" d="M92 34Q104 28 114 36L108 74Q98 80 90 72Z"/><path class="torso2" d="M97 38Q104 36 108 42L104 68Q99 71 96 66Z"/><path class="bd" d="M96 44L76 10M108 44L128 10"/><path class="mu" d="M94 42L80 16M110 42L124 16"/><path class="bd2" d="M96 72L66 88L66 118M102 72L142 100L164 116"/><path class="mu" d="M92 76L70 90M104 76L138 100"/><path class="mu2" d="M66 96V114M146 104l14 10"/>',
+dog:'<circle class="hd" cx="54" cy="88" r="12"/><path class="hair" d="M42 88a12 12 0 0 1 24 0l-4-8H46z"/><path class="torso" d="M62 78L108 34L124 48L82 92Z"/><path class="torso2" d="M72 76L106 44L114 52L84 84Z"/><path class="bd" d="M72 82L58 114M116 44L146 112"/><path class="mu" d="M70 84L60 108M118 52L140 104"/><path class="mu2" d="M108 44L92 110"/><path class="bd2" d="M104 48L90 112"/>',
+standing:'<circle class="hd" cx="100" cy="22" r="12"/><path class="hair" d="M88 22a12 12 0 0 1 24 0l-4-8H92z"/><path class="torso" d="M87 36Q100 30 113 36L109 80Q100 86 91 80Z"/><path class="torso2" d="M94 40Q100 37 106 40L104 74Q100 78 96 74Z"/><path class="bd" d="M91 46L72 12M109 46L128 12"/><path class="mu" d="M89 44L76 18M111 44L124 18"/><path class="bd2" d="M95 80L84 120M105 80L116 120"/><path class="mu" d="M94 84L86 114M106 84L114 114"/><path class="mu2" d="M98 84L92 112M102 84L108 112"/>',
+shoulder:'<circle class="hd" cx="100" cy="22" r="12"/><path class="hair" d="M88 22a12 12 0 0 1 24 0l-4-8H92z"/><path class="torso" d="M87 36Q100 30 113 36L109 80Q100 86 91 80Z"/><path class="torso2" d="M93 40h14l-2 34h-10z"/><path class="bd" d="M90 48H52M110 48h38"/><path class="mu" d="M88 46H58M112 46h32"/><path class="mu2" d="M88 52H60M112 52h30"/><path class="bd2" d="M95 80L84 120M105 80L116 120"/><path class="mu3" d="M94 84L86 114M106 84L114 114"/>',
+fold:'<circle class="hd" cx="60" cy="74" r="12"/><path class="hair" d="M48 74a12 12 0 0 1 24 0l-4-8H52z"/><path class="torso" d="M68 62L112 44L122 60L84 82Z"/><path class="torso2" d="M78 62L108 50L114 58L88 74Z"/><path class="bd" d="M76 70L62 106"/><path class="mu2" d="M74 74L64 100"/><path class="bd2" d="M112 56L102 120M118 58L130 120"/><path class="mu" d="M110 62L104 112M120 64L128 112"/><path class="mu3" d="M82 64L108 52"/>',
+cobra:'<circle class="hd" cx="52" cy="44" r="12"/><path class="hair" d="M40 44a12 12 0 0 1 24 0l-4-8H44z"/><path class="torso" d="M58 54Q76 58 88 84L104 104L72 110Q56 84 58 54Z"/><path class="torso2" d="M64 60Q76 66 84 86L92 100L76 102Q64 82 64 60Z"/><path class="bd" d="M66 66L58 106"/><path class="mu" d="M64 72L60 100"/><path class="bd2" d="M92 104h62"/><path class="mu3" d="M98 102h48"/><path class="mu2" d="M96 110h52"/>',
+tree:'<circle class="hd" cx="100" cy="18" r="12"/><path class="hair" d="M88 18a12 12 0 0 1 24 0l-4-8H92z"/><path class="torso" d="M87 32Q100 26 113 32L109 76Q100 82 91 76Z"/><path class="torso2" d="M94 36Q100 33 106 36L104 70Q100 74 96 70Z"/><path class="bd" d="M91 42L78 8M109 42L122 8"/><path class="mu" d="M89 40L82 14M111 40L118 14"/><path class="bd2" d="M98 76V122M104 76L134 94L106 104"/><path class="mu" d="M98 82V116M108 80L128 92"/><path class="mu2" d="M102 84V112"/>',
+chair:'<circle class="hd" cx="80" cy="24" r="12"/><path class="hair" d="M68 24a12 12 0 0 1 24 0l-4-8H72z"/><path class="torso" d="M82 38Q96 34 106 44L112 72Q102 80 92 72Z"/><path class="torso2" d="M90 42Q99 41 103 48L104 68Q98 72 94 66Z"/><path class="bd" d="M88 46L60 14M96 44L92 10"/><path class="mu" d="M86 44L66 20"/><path class="bd2" d="M104 72L72 92L78 122M108 72L122 94L122 122"/><path class="mu" d="M100 76L78 92M110 78L120 94"/><path class="mu2" d="M80 100l-1 18M122 102v16"/>',
+plank:'<circle class="hd" cx="42" cy="46" r="12"/><path class="hair" d="M30 46a12 12 0 0 1 24 0l-4-8H34z"/><path class="torso" d="M50 42L104 62L100 80L52 64Z"/><path class="torso2" d="M58 48L96 62L94 72L58 60Z"/><path class="bd" d="M60 60L54 106"/><path class="mu" d="M58 66L55 100"/><path class="bd2" d="M100 70L150 92L168 112"/><path class="mu3" d="M104 72L146 90"/><path class="mu2" d="M102 78L142 98"/>',
+pigeon:'<circle class="hd" cx="92" cy="28" r="12"/><path class="hair" d="M80 28a12 12 0 0 1 24 0l-4-8H84z"/><path class="torso" d="M79 42Q92 36 105 42L101 82Q92 88 83 82Z"/><path class="torso2" d="M86 46Q92 43 98 46L96 76Q92 80 88 76Z"/><path class="bd" d="M83 52L64 92M101 52L120 92"/><path class="mu2" d="M81 58L68 88M103 58L116 88"/><path class="bd2" d="M88 82L52 104h44M96 82L158 108"/><path class="mu" d="M84 86L60 102M100 86L150 104"/><path class="mu3" d="M88 94h-24"/>',
+seatfold:'<circle class="hd" cx="66" cy="46" r="12"/><path class="hair" d="M54 46a12 12 0 0 1 24 0l-4-8H58z"/><path class="torso" d="M72 54L104 82L92 96L62 70Z"/><path class="torso2" d="M78 60L98 80L90 88L70 70Z"/><path class="bd" d="M76 66L118 96"/><path class="mu2" d="M80 70L112 94"/><path class="bd2" d="M98 90h70M96 90L66 110"/><path class="mu" d="M102 88h58"/><path class="mu3" d="M100 96h56"/>',
+meditate:'<circle class="hd" cx="100" cy="28" r="12"/><path class="hair" d="M88 28a12 12 0 0 1 24 0l-4-8H92z"/><path class="torso" d="M87 42Q100 35 113 42L109 86Q100 93 91 86Z"/><path class="torso2" d="M95 46Q100 44 105 46L103 80Q100 83 97 80Z"/><path class="bd" d="M91 52L60 86M109 52L140 86"/><path class="mu2" d="M88 56L66 82M112 56L134 82"/><path class="bd2" d="M94 86L50 112M106 86L150 112"/><path class="mu3" d="M92 88L58 108M108 88L142 108"/>',
+lie:'<circle class="hd" cx="40" cy="100" r="12"/><path class="hair" d="M28 100a12 12 0 0 1 24 0l-4-8H32z"/><path class="torso" d="M52 94h52l4 16H54z"/><path class="torso2" d="M62 97h34l2 10H64z"/><path class="bd" d="M66 108L96 118"/><path class="mu2" d="M70 110l20 6"/><path class="bd2" d="M106 100l62 8M106 108l58 4"/><path class="mu3" d="M110 102l50 6M110 108l46 3"/>',
+child:'<circle class="hd" cx="54" cy="98" r="12"/><path class="hair" d="M42 98a12 12 0 0 1 24 0l-4-8H46z"/><path class="torso" d="M62 88L116 70L132 88L84 106Z"/><path class="torso2" d="M74 86L110 74L120 84L88 98Z"/><path class="bd" d="M70 94L38 110"/><path class="mu2" d="M68 98L44 108"/><path class="bd2" d="M118 82l18 30M104 92l8 20"/><path class="mu3" d="M80 84l34-10"/>'
+};
+const MUSCLES={
+seated:"cơ dựng sống lưng, cơ hoành, cơ bụng sâu",
+side:"cơ liên sườn, cơ chéo bụng, cơ lưng rộng",
+twist:"cơ chéo bụng, cơ dựng sống lưng, cơ mông",
+table:"cơ bụng, cơ lưng, cơ vai, cơ mông",
+lunge:"cơ tứ đầu đùi, cơ mông lớn, cơ gân kheo, cơ bắp chân",
+dog:"cơ vai, cơ lưng rộng, cơ gân kheo, cơ bắp chân",
+standing:"cơ tứ đầu đùi, cơ mông, cơ bụng, cơ vai",
+shoulder:"cơ delta vai, cơ thang, cơ ngực, cơ lưng trên",
+fold:"cơ gân kheo, cơ mông, cơ dựng sống lưng",
+cobra:"cơ dựng sống lưng, cơ mông, cơ tam đầu cánh tay, cơ ngực",
+tree:"cơ mông nhỡ, cơ tứ đầu đùi chân trụ, cơ bụng, cơ bắp chân",
+chair:"cơ tứ đầu đùi, cơ mông lớn, cơ bụng, cơ vai",
+plank:"cơ bụng thẳng, cơ vai, cơ tam đầu cánh tay, cơ tứ đầu đùi",
+pigeon:"cơ mông, cơ hình lê, cơ gân kheo, cơ lưng dưới",
+seatfold:"cơ gân kheo, cơ bắp chân, cơ lưng",
+meditate:"cơ dựng sống lưng, cơ hoành",
+lie:"thả lỏng toàn thân, hơi thở tự nhiên",
+child:"cơ lưng, cơ vai, cơ mông"
 };
 const YOGA_STARTS=[];let YOGA_TOTAL=0;
 YOGA_STEPS.forEach(s=>{YOGA_STARTS.push(YOGA_TOTAL);YOGA_TOTAL+=s.sec});
@@ -478,6 +546,7 @@ function drawYoga(elapsed,forceSpeak){
  if(idx!==yogaLastStep||forceSpeak){
    yogaLastStep=idx;
    $("yogaPose").innerHTML=yogaPoseSVG(step.pose);
+   $("yogaMuscles").innerHTML="<b>Cơ đang hoạt động:</b> "+(MUSCLES[step.pose]||"");
    $("yogaTitle").textContent=step.title;
    $("yogaSay").textContent=step.say;
    document.querySelectorAll("#yogaStepList li").forEach((li,i)=>li.classList.toggle("now",i===idx));
@@ -564,7 +633,7 @@ $("yogaResetBtn").onclick=resetYoga;
 $("yogaPrevBtn").onclick=()=>jumpYoga(-1);
 $("yogaNextBtn").onclick=()=>jumpYoga(1);
 $("voiceToggle").onchange=()=>{if(!$("voiceToggle").checked)stopVoice();else if(yogaState==="running")drawYoga(yogaElapsedNow(),true)};
-if("speechSynthesis" in window)speechSynthesis.onvoiceschanged=voiceNoteUpdate;
+if("speechSynthesis" in window)speechSynthesis.onvoiceschanged=()=>{voiceNoteUpdate();voiceBreathNoteUpdate()};
 document.addEventListener("keydown",e=>{
  if(e.code==="Space"&&!$("yogaPractice").classList.contains("hidden")&&e.target===document.body){e.preventDefault();startPauseYoga()}
 });

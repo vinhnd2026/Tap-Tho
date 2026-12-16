@@ -6,7 +6,8 @@ Live: https://vinhhsk.io.vn/Tap-Tho/
 
 ## Tính năng đếm
 
-- Đếm giây từng pha thở (hít / giữ / thở), số đếm to ở giữa vòng tròn
+- Đếm ngược giây từng pha thở (hít / giữ / thở), số đếm to ở giữa vòng tròn
+- Voice tiếng Việt đọc tên pha và đếm ngược từng giây, có lựa chọn tắt loa/voice
 - Vòng tròn phình–xẹp đồng bộ đúng pha, vòng tiến trình của cả buổi
 - Đếm vòng/hiệp, tổng thời gian đã tập và còn lại
 - Chọn thời lượng 1/3/5/10 phút hoặc số vòng/hiệp tuỳ bài
@@ -21,7 +22,7 @@ Live: https://vinhhsk.io.vn/Tap-Tho/
 2. Thở chậm 6 hơi/phút (5–5)
 3. Thở hộp 4–4–4–4
 4. Thở 4–7–8
-5. Đếm hơi thở 1–10 rồi quay lại
+5. Đếm ngược hơi thở 10 → 1 rồi quay lại
 6. Dẫn khí Tiểu chu thiên (8 điểm, đếm giây từng điểm, đếm vòng)
 7. Co–thả cơ sàn chậu (co kèm thả lỏng sâu)
 8. Thổ nạp thu công 30 hơi
@@ -30,9 +31,8 @@ Mỗi bài ghi rõ nguồn theo cách tập dưỡng sinh, khí công truyền t
 
 ## Góc Yoga
 
-- Bài 1: Yoga toàn thân, giãn và khỏe — khoảng 24 phút, 51 bước, đếm ngược từng tư thế, bước trước/bước sau, tạm dừng/tiếp tục, hình minh họa nét đơn giản vẽ mới.
+- Bài 1: Yoga toàn thân, giãn và khỏe — khoảng 24 phút, 51 bước, đếm ngược từng tư thế, bước trước/bước sau, tạm dừng/tiếp tục, hình minh họa giải phẫu vẽ mới thấy các thớ cơ đang hoạt động, kèm dòng ghi nhóm cơ của từng tư thế.
 - Lời dẫn voice tiếng Việt bằng giọng đọc của trình duyệt (`vi-VN`), tự chọn giọng tiếng Việt nếu máy có, bật/tắt và chỉnh tốc độ đọc được; máy không có giọng tiếng Việt thì vẫn hiện đầy đủ chữ lời dẫn.
-- Bản chuyển thể tiếng Việt theo trình tự của bài “20 Min Full Body Yoga | Daily Stretch &amp; Strength Flow” của kênh Yoga With Tim: https://www.youtube.com/watch?v=KH4wsnPdti0 — lời dẫn được viết lại, không phải bản dịch nguyên văn; thời gian từng bước là ước lượng theo mốc của bài gốc.
 
 ## Chạy offline
 
