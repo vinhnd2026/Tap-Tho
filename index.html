@@ -630,7 +630,7 @@ function drawYoga(elapsed,forceSpeak){
    $("yogaSay").textContent=step.say;
    document.querySelectorAll("#yogaStepList .stepitem").forEach((li,i)=>li.classList.toggle("now",i===idx));
    const nowEl=document.querySelector("#yogaStepList .stepitem.now");
-   if(nowEl&&yogaState==="running")nowEl.scrollIntoView({block:"nearest"});
+   if(nowEl&&yogaState==="running"){const list=$("yogaStepList");list.scrollTop=Math.max(0,nowEl.offsetTop-list.clientHeight/2+nowEl.offsetHeight/2)}
    if(yogaState==="running")speakYoga(step);
  }
  $("yogaCount").textContent=yogaState==="done"?"✓":String(Math.ceil(step.sec-tIn));
@@ -651,7 +651,6 @@ function startPauseYoga(){
    yogaElapsedBefore=0;yogaLastStep=-1;yogaState="running";
    $("yogaDone").textContent="";yogaStartStamp=performance.now();
    $("yogaStartBtn").textContent="⏸ Tạm dừng";drawYoga(0,true);tickYoga();
-   $("yogaPractice").scrollIntoView({block:"start"});
  }else if(yogaState==="running"){
    yogaElapsedBefore=yogaElapsedNow();yogaState="paused";
    cancelAnimationFrame(yogaRaf);stopVoice();
