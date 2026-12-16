@@ -101,6 +101,7 @@ select{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:6p
 .steplist .stepitem.now{font-weight:800;color:var(--accent);background:var(--accent2)}
 @media(max-width:640px){.topbar-inner{padding:10px 14px}.brand{font-size:16px}.tab{padding:8px 14px;font-size:14px}.hero{padding:30px 0 4px}.wrap{padding:4px 14px 44px}.panel{padding:18px}.section-head{flex-direction:column;align-items:flex-start;gap:2px}.posebox{height:290px}.stat{min-width:0;flex:1;padding:9px 12px}.stats{gap:8px}}
 @media(min-width:900px){
+.prep-line{max-width:none;white-space:nowrap}
 .yoga-practice{grid-template-columns:1fr 1fr;gap:22px}
 .yoga-practice .stage{padding:18px}
 .yoga-practice .posebox{height:min(50vh,500px);min-height:410px}
@@ -221,7 +222,7 @@ body:has(#practice:not(.hidden)) .hero,body:has(#yogaPractice:not(.hidden)) .her
 
 <section id="yogaHome" class="hidden" aria-label="Góc Yoga">
 <div class="section-head"><h2>Góc Yoga</h2></div>
-<p class="sub" style="margin:2px 0 0">Chuẩn bị một tấm thảm, khoảng trống vừa một sải tay, và một bức tường gần đó để vịn khi thăng bằng nếu cần.</p>
+<p class="sub prep-line" style="margin:2px 0 0">Chuẩn bị một tấm thảm, khoảng trống vừa một sải tay, và một bức tường gần đó để vịn khi thăng bằng nếu cần.</p>
 <div class="grid">
 <button class="card" id="yogaCard"><span class="tag">Yoga · Toàn thân</span><h2>Bài 1: Yoga toàn thân, giãn và khỏe</h2><p>Khởi động ngồi, chuỗi đứng hai bên, thăng bằng cây, chùng cao vặn mình, giãn hông và gập người trên sàn, kết thúc bằng ngồi yên và nằm thư giãn.</p><div class="rhythm">Khoảng 24 phút · 51 bước · voice tiếng Việt</div></button>
 </div>
