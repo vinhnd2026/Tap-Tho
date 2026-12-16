@@ -167,6 +167,20 @@ body:has(#practice:not(.hidden)) .hero,body:has(#yogaPractice:not(.hidden)) .her
 .yoga-practice .steplist{max-height:260px}
 }
 @media(prefers-reduced-motion:reduce){.card{transition:none}.disc{transition:none}}
+
+.yoga-practice .muscles{height:62px;display:flex;align-items:center;box-sizing:border-box}
+.yoga-practice .yogatitle{height:74px;display:flex;align-items:center}
+.yoga-practice .yogacount{min-width:3ch;text-align:right}
+.yoga-practice .narration{height:172px;box-sizing:border-box;display:flex;align-items:center}
+.yoga-practice #yogaNext{height:23px}
+@media(min-width:900px){.yoga-practice .posebox{height:min(46vh,460px);min-height:370px}}
+@media(max-width:640px){
+.yoga-practice .muscles{height:54px}
+.yoga-practice .yogatitle{height:61px}
+.yoga-practice .posebox{height:182px}
+.yoga-practice .narration{height:202px}
+.yoga-practice #yogaNext{height:45px}
+}
 </style>
 </head>
 <body>
