@@ -174,7 +174,7 @@ body:has(#practice:not(.hidden)) .hero,body:has(#yogaPractice:not(.hidden)) .her
 
 <main>
 <section id="home" aria-label="Danh sách bài tập thở">
-<div class="section-head"><h2>Bài tập thở</h2><p>8 bài · có đếm ngược và voice tiếng Việt</p></div>
+<div class="section-head"><h2>Bài tập thở</h2><p>9 bài · có đếm ngược và voice tiếng Việt</p></div>
 <div class="grid" id="grid"></div>
 </section>
 
@@ -206,7 +206,7 @@ body:has(#practice:not(.hidden)) .hero,body:has(#yogaPractice:not(.hidden)) .her
 <span class="tag" id="infoTag"></span>
 <h2 id="infoTitle"></h2>
 <p id="infoPurpose"></p>
-<figure class="info-image hidden" id="infoImage"><img src="assets/tieu-chu-thien.webp" alt="Hình giải phẫu người thật ngồi thiền trên thảm, đường khí phát sáng đi vòng tiểu chu thiên"><figcaption>Đường khí: đan điền → hội âm → vĩ lư → giáp tích → ngọc chẩm → bách hội → mạch Nhâm → về đan điền.</figcaption></figure>
+<figure class="info-image hidden" id="infoImage"><img id="infoImg" src="assets/tieu-chu-thien.webp" alt="Hình minh họa bài tập"><figcaption id="infoCaption"></figcaption></figure>
 <h3>Cách tập</h3>
 <ol id="infoSteps"></ol>
 <div class="safety"><strong>Lưu ý an toàn:</strong> <span id="infoSafety"></span></div>
@@ -322,9 +322,20 @@ const EXERCISES=[
  steps:["Ngồi hoặc nằm yên, thả lỏng toàn thân.","Hít vào 4 giây, thở ra 6 giây, êm và nhẹ.","Đếm đủ 30 hơi theo màn hình; số vòng chính là số hơi đã xong.","Xong 30 hơi mới mở mắt, cử động nhẹ rồi đứng dậy."],
  safety:"Thở nhẹ nhất trong các bài. Buồn ngủ thì cứ để cơ thể nghỉ sau khi xong.",
  source:"Thở chậm để khép buổi tập theo cách dưỡng sinh truyền thống; nhịp hít 4 giây, thở 6 giây và mốc 30 hơi là cách đếm của trang này.",
- phases:[P("Hít vào",4,"in","Nhẹ và êm"),P("Thở ra",6,"out","Dài và nhẹ")],options:[["10 hơi",10],["20 hơi",20],["30 hơi",30],["50 hơi",50]],mode:"cycles",defaultOption:2}
+ phases:[P("Hít vào",4,"in","Nhẹ và êm"),P("Thở ra",6,"out","Dài và nhẹ")],options:[["10 hơi",10],["20 hơi",20],["30 hơi",30],["50 hơi",50]],mode:"cycles",defaultOption:2},
+{id:"khai-mo-luan-xa",title:"Khai mở luân xa",tag:"Thiền · luân xa",tagClass:"mixed",rhythm:"7 luân xa · 20 giây mỗi luân xa",
+ desc:"Thở chậm, đưa ý đi từ luân xa gốc lên đỉnh đầu, mỗi luân xa một màu sáng.",purpose:"Thư giãn, cân bằng thân tâm theo cách thiền luân xa; ý ở đâu, hơi thở êm ở đó.",
+ steps:["Ngồi thẳng trên thảm, nhắm mắt, thở bụng chậm và tự nhiên suốt bài.","Màn hình hiện từng luân xa: đưa ý tới vị trí đó, hình dung một quả cầu sáng đúng màu của luân xa đang xoay êm.","Hít vào, cảm nhận ánh sáng rõ hơn; thở ra, thả lỏng vùng cơ quanh luân xa.","Đi hết 7 luân xa từ gốc lên đỉnh đầu, rồi thu công: cảm nhận cả trục sáng dọc cơ thể, mở mắt chậm rãi."],
+ safety:"Chỉ là thiền thư giãn, không thay điều trị y tế. Chóng mặt, hồi hộp hoặc cảm xúc dâng mạnh thì mở mắt, thở thường, đặt hai chân chạm sàn và dừng bài.",
+ source:"Bảy luân xa và màu sắc theo truyền thống yoga Ấn Độ và thiền luân xa hiện đại; mỗi luân xa 20 giây là nhịp đếm của trang này.",
+ phases:[P("Luân xa 1 · Gốc",20,"point","Đỏ · đáy cột sống, vững chãi"),P("Luân xa 2 · Xương cùng",20,"point","Cam · dưới rốn, mềm mại"),P("Luân xa 3 · Đám rối mặt trời",20,"point","Vàng · trên rốn, tự tin"),P("Luân xa 4 · Tim",20,"point","Xanh lá · giữa ngực, yêu thương"),P("Luân xa 5 · Cổ họng",20,"point","Xanh dương · cổ họng, thông suốt"),P("Luân xa 6 · Giữa trán",20,"point","Chàm · giữa hai mày, sáng rõ"),P("Luân xa 7 · Đỉnh đầu",20,"point","Tím · đỉnh đầu, tĩnh lặng"),P("Thu công",20,"point","Cả trục sáng, thở êm, mở mắt chậm")],
+ options:[["1 vòng",1],["2 vòng",2],["3 vòng",3]],mode:"cycles"}
 ];
 
+const EX_IMAGES={
+"tieu-chu-thien":{src:"assets/tieu-chu-thien.webp",alt:"Hình giải phẫu người thật ngồi thiền trên thảm, đường khí phát sáng đi vòng tiểu chu thiên",caption:"Đường khí: đan điền → hội âm → vĩ lư → giáp tích → ngọc chẩm → bách hội → mạch Nhâm → về đan điền."},
+"khai-mo-luan-xa":{src:"assets/khai-mo-luan-xa.webp",alt:"Hình giải phẫu người thật ngồi thiền trên thảm, bảy luân xa phát sáng dọc trục cơ thể",caption:"Bảy luân xa từ dưới lên: 1 gốc đỏ · 2 xương cùng cam · 3 đám rối mặt trời vàng · 4 tim xanh lá · 5 cổ họng xanh dương · 6 giữa trán chàm · 7 đỉnh đầu tím."}
+};
 let current=null,optIndex=0,state="idle"; // idle|running|paused|done
 let cycleSec=0,totalCycles=0,totalSec=0,elapsedBefore=0,startStamp=0,raf=0,lastPhaseKey="";
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -364,7 +375,7 @@ function beep(freq){
  }catch(e){}
 }
 function buzz(){if($("vibrateToggle").checked&&navigator.vibrate)navigator.vibrate(40)}
-const NUM_VI={1:"một",2:"hai",3:"ba",4:"bốn",5:"năm",6:"sáu",7:"bảy",8:"tám",9:"chín",10:"mười"};
+const NUM_VI={1:"một",2:"hai",3:"ba",4:"bốn",5:"năm",6:"sáu",7:"bảy",8:"tám",9:"chín",10:"mười",11:"mười một",12:"mười hai",13:"mười ba",14:"mười bốn",15:"mười lăm",16:"mười sáu",17:"mười bảy",18:"mười tám",19:"mười chín",20:"hai mươi"};
 let lastSpokenKey="";
 function speakBreath(text){
  if(!$("voiceBreathToggle").checked||!("speechSynthesis" in window))return;
@@ -397,7 +408,9 @@ function openExercise(id){
  $("infoTitle").textContent=current.title;$("infoPurpose").textContent=current.purpose;
  $("infoSteps").innerHTML=current.steps.map(s=>`<li>${s}</li>`).join("");
  $("infoSafety").textContent=current.safety;$("infoSource").textContent=current.source;
- $("infoImage").classList.toggle("hidden",current.id!=="tieu-chu-thien");
+ const exImg=EX_IMAGES[current.id];
+ $("infoImage").classList.toggle("hidden",!exImg);
+ if(exImg){$("infoImg").src=exImg.src;$("infoImg").alt=exImg.alt;$("infoCaption").textContent=exImg.caption}
  renderChips();reset();voiceBreathNoteUpdate();window.scrollTo({top:0});
 }
 function renderChips(){

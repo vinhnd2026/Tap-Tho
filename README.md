@@ -26,6 +26,7 @@ Live: https://vinhhsk.io.vn/Tap-Tho/
 6. Dẫn khí Tiểu chu thiên (8 điểm, đếm giây từng điểm, đếm vòng)
 7. Co–thả cơ sàn chậu (co kèm thả lỏng sâu)
 8. Thổ nạp thu công 30 hơi
+9. Khai mở luân xa — 7 luân xa, 20 giây mỗi luân xa, hình người thật với bảy điểm sáng dọc trục cơ thể
 
 Mỗi bài ghi rõ nguồn theo cách tập dưỡng sinh, khí công truyền thống hoặc bài tập thở hiện đại. Nhịp đếm giây là cách diễn giải của trang này.
 
