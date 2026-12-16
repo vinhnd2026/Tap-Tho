@@ -93,6 +93,56 @@ select{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:6p
 .steplist li{padding:2px 0}
 .steplist li.now{font-weight:800;color:var(--accent)}
 @media(max-width:640px){.topbar-inner{padding:10px 14px}.brand{font-size:16px}.tab{padding:8px 14px;font-size:14px}.hero{padding:30px 0 4px}.wrap{padding:4px 14px 44px}.panel{padding:18px}.section-head{flex-direction:column;align-items:flex-start;gap:2px}.posebox{height:290px}.stat{min-width:0;flex:1;padding:9px 12px}.stats{gap:8px}}
+@media(min-width:900px){
+.yoga-practice{grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:22px}
+.yoga-practice .stage{padding:18px}
+.yoga-practice .posebox{height:min(50vh,500px);min-height:410px}
+.yoga-practice .info{position:sticky;top:84px;max-height:calc(100vh - 104px);overflow:auto}
+}
+body:has(#practice:not(.hidden)) .hero,body:has(#yogaPractice:not(.hidden)) .hero{display:none}
+.yoga-practice .stage{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center;text-align:left}
+.yoga-practice .posebox,.yoga-practice .muscles,.yoga-practice .narration,.yoga-practice .meta,.yoga-practice .progress,.yoga-practice .nextstep,.yoga-practice .controls,.yoga-practice .toggles,.yoga-practice .done{grid-column:1/-1}
+.yoga-practice .yogatitle{text-align:left}
+.yoga-practice .yogacount{text-align:right}
+@media(min-width:900px){
+.breath-practice{grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:22px}
+.breath-practice .stage{padding:22px}
+.breath-practice .circlebox{width:min(470px,82%)}
+.breath-practice .count{font-size:88px}
+.breath-practice .phase{font-size:25px}
+.breath-practice .info{position:sticky;top:84px;max-height:calc(100vh - 104px);overflow:auto}
+}
+@media(max-width:640px){
+.breath-practice{gap:12px}
+.breath-practice .panel{padding:14px}
+.breath-practice .circlebox{width:min(238px,64vw);margin:2px auto}
+.breath-practice .count{font-size:44px}
+.breath-practice .phase{font-size:17px;min-height:24px}
+.breath-practice .hint{font-size:13px;min-height:18px}
+.breath-practice .meta{margin:6px 0}
+.breath-practice .meta span{font-size:12.5px;padding:4px 8px}
+.breath-practice .chips{margin:8px 0;gap:6px}
+.breath-practice .chip{padding:6px 12px;min-height:38px;font-size:14px}
+.breath-practice .controls{gap:6px;margin-top:8px}
+.breath-practice .btn{padding:10px 16px;min-height:44px;font-size:14.5px}
+.breath-practice .toggles{margin-top:8px;font-size:13px;gap:10px}
+.breath-practice .info h2{font-size:20px}
+.yoga-practice{gap:12px}
+.yoga-practice .panel{padding:14px}
+.yoga-practice .posebox{height:232px;border-radius:16px;margin:2px 0 8px}
+.yoga-practice .muscles{font-size:12.5px;padding:6px 10px;margin-bottom:8px}
+.yoga-practice .yogatitle{font-size:19px;min-height:0}
+.yoga-practice .yogacount{font-size:38px}
+.yoga-practice .narration{font-size:14px;padding:9px 12px;margin:8px 0}
+.yoga-practice .meta{margin:6px 0}
+.yoga-practice .meta span{font-size:12.5px;padding:4px 8px}
+.yoga-practice .progress{margin:8px 0}
+.yoga-practice .controls{gap:6px;margin-top:8px}
+.yoga-practice .btn{padding:10px 16px;min-height:44px;font-size:14.5px}
+.yoga-practice .toggles{margin-top:8px;font-size:13px;gap:10px}
+.yoga-practice .info h2{font-size:20px}
+.yoga-practice .steplist{max-height:190px}
+}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.disc{transition:none}}
 </style>
 </head>
@@ -121,9 +171,9 @@ select{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:6p
 <div class="grid" id="grid"></div>
 </section>
 
-<section id="practice" class="hidden" aria-label="Màn hình tập">
+<section id="practice" class="hidden" aria-label="Màn hình tập thở">
 <button class="back" id="backBtn">← Tất cả bài tập</button>
-<div class="practice">
+<div class="practice breath-practice">
 <div class="panel stage">
 <div class="circlebox">
 <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="ring-bg" cx="100" cy="100" r="90"></circle><circle class="ring" id="ring" cx="100" cy="100" r="90"></circle></svg>
@@ -167,7 +217,7 @@ select{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:6p
 
 <section id="yogaPractice" class="hidden" aria-label="Màn hình tập yoga">
 <button class="back" id="yogaBackBtn">← Góc Yoga</button>
-<div class="practice">
+<div class="practice yoga-practice">
 <div class="panel stage">
 <div class="posebox" id="yogaPose" aria-hidden="true"></div>
 <div class="muscles" id="yogaMuscles"></div>
