@@ -568,29 +568,29 @@ Y("Nằm thư giãn",90,"lie","Nằm ngửa, hai chân thả lỏng, hai tay xu�
 Y("Ngồi dậy, kết thúc",20,"seated","Co hai gối, lăn người sang một bên, chống tay ngồi dậy thật chậm. Chắp tay trước ngực, hít một hơi sâu. Bài tập kết thúc, cảm ơn bạn đã tập cùng.")
 ];
 const MUSCLES={
-seated:"cơ dựng sống lưng, cơ hoành, cơ bụng sâu",
-side:"cơ liên sườn, cơ chéo bụng, cơ lưng rộng",
-twist:"cơ chéo bụng, cơ dựng sống lưng, cơ mông",
-table:"cơ bụng, cơ lưng, cơ vai, cơ mông",
-lunge:"cơ tứ đầu đùi, cơ mông lớn, cơ gân kheo, cơ bắp chân",
-dog:"cơ vai, cơ lưng rộng, cơ gân kheo, cơ bắp chân",
-standing:"cơ tứ đầu đùi, cơ mông, cơ bụng, cơ vai",
-shoulder:"cơ delta vai, cơ thang, cơ ngực, cơ lưng trên",
-fold:"cơ gân kheo, cơ mông, cơ dựng sống lưng",
-cobra:"cơ dựng sống lưng, cơ mông, cơ tam đầu cánh tay, cơ ngực",
-tree:"cơ mông nhỡ, cơ tứ đầu đùi chân trụ, cơ bụng, cơ bắp chân",
-chair:"cơ tứ đầu đùi, cơ mông lớn, cơ bụng, cơ vai",
-plank:"cơ bụng thẳng, cơ vai, cơ tam đầu cánh tay, cơ tứ đầu đùi",
-pigeon:"cơ mông, cơ hình lê, cơ gân kheo, cơ lưng dưới",
-seatfold:"cơ gân kheo, cơ bắp chân, cơ lưng",
-meditate:"cơ dựng sống lưng, cơ hoành",
-lie:"thả lỏng toàn thân, hơi thở tự nhiên",
-child:"cơ lưng, cơ vai, cơ mông"
+seated:"cơ bụng sâu",
+side:"cơ chéo bụng, cơ liên sườn",
+twist:"cơ chéo bụng",
+table:"cơ vai, cơ bụng, cơ mông, cơ đùi",
+lunge:"cơ tứ đầu đùi chân trước, cơ đùi và bắp chân chân sau",
+dog:"cơ lưng rộng, cơ gân kheo",
+standing:"cơ bụng, cơ tứ đầu đùi, cơ vai",
+shoulder:"cơ delta vai, cơ ngực, cơ thang",
+fold:"cơ dựng sống lưng, cơ mông, cơ gân kheo",
+cobra:"cơ ngực, cơ vai",
+tree:"cơ bụng, cơ tứ đầu và bắp chân chân trụ, cơ mông nhỡ",
+chair:"cơ bụng, cơ tứ đầu đùi, cơ vai",
+plank:"cơ bụng thẳng, cơ tứ đầu đùi, cơ vai",
+pigeon:"cơ mông và cơ xoay hông sâu, cơ gân kheo chân sau",
+seatfold:"cơ dựng sống lưng",
+meditate:"cơ vai, cơ bụng",
+lie:"không tô xanh — thả lỏng toàn thân",
+child:"cơ lưng rộng, cơ vai, cơ mông"
 };
 const YOGA_STARTS=[];let YOGA_TOTAL=0;
 YOGA_STEPS.forEach(s=>{YOGA_STARTS.push(YOGA_TOTAL);YOGA_TOTAL+=s.sec});
 let yogaState="idle",yogaElapsedBefore=0,yogaStartStamp=0,yogaRaf=0,yogaLastStep=-1;
-function yogaPoseImg(step){const flipRight=["side","lunge","tree"].includes(step.pose);const flip=(flipRight?/phải/:/trái/).test(step.title)?' class="flip"':"";return '<img'+flip+' src="assets/'+step.pose+'.webp" alt="Hình giải phẫu cơ: '+step.title+'">'}
+function yogaPoseImg(step){const flipRight=["side","lunge"].includes(step.pose);const flip=(flipRight?/phải/:/trái/).test(step.title)?' class="flip"':"";return '<img'+flip+' src="assets/'+step.pose+'.webp" alt="Hình giải phẫu cơ: '+step.title+'">'}
 function viVoice(){if(!("speechSynthesis" in window))return null;const vs=speechSynthesis.getVoices();return vs.find(v=>/^vi/i.test(v.lang))||null}
 function voiceNoteUpdate(){
  if(!("speechSynthesis" in window)){$("voiceNote").textContent="Trình duyệt này không hỗ trợ đọc voice; chữ lời dẫn vẫn hiện đầy đủ.";return}
@@ -614,7 +614,7 @@ function drawYoga(elapsed,forceSpeak){
  if(idx!==yogaLastStep||forceSpeak){
    yogaLastStep=idx;
    $("yogaPose").innerHTML=yogaPoseImg(step);
-   $("yogaMuscles").innerHTML="<b>Cơ đang hoạt động:</b> "+(MUSCLES[step.pose]||"");
+   $("yogaMuscles").innerHTML="<b>Cơ tô xanh đang hoạt động:</b> "+(MUSCLES[step.pose]||"");
    $("yogaTitle").textContent=step.title;
    $("yogaSay").textContent=step.say;
    document.querySelectorAll("#yogaStepList .stepitem").forEach((li,i)=>li.classList.toggle("now",i===idx));
