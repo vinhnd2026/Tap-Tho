@@ -238,7 +238,7 @@ body:has(#practice:not(.hidden)) .hero,body:has(#yogaPractice:not(.hidden)) .her
 <div class="section-head"><h2>Góc Yoga</h2></div>
 <p class="sub prep-line" style="margin:2px 0 0">Chuẩn bị một tấm thảm, khoảng trống vừa một sải tay, và một bức tường gần đó để vịn khi thăng bằng nếu cần.</p>
 <div class="grid">
-<button class="card" id="yogaCard"><span class="tag">Yoga · Toàn thân</span><h2>Bài 1: Yoga toàn thân, giãn và khỏe</h2><p>Khởi động ngồi, chuỗi đứng hai bên, thăng bằng cây, chùng cao vặn mình, giãn hông và gập người trên sàn, kết thúc bằng ngồi yên và nằm thư giãn.</p><div class="rhythm">Khoảng 24 phút · 51 bước · voice tiếng Việt</div></button>
+<button class="card" id="yogaCard"><span class="tag">Yoga · Toàn thân</span><h2>Bài 1: Yoga toàn thân, giãn và khỏe</h2><p>Khởi động ngồi, chuỗi đứng hai bên, thăng bằng cây, chùng cao vặn mình, giãn hông và gập người trên sàn, kết thúc bằng ngồi yên và nằm thư giãn.</p><div class="rhythm">Khoảng 25 phút · 45 bước · voice tiếng Việt</div></button>
 </div>
 </section>
 
@@ -526,57 +526,51 @@ document.addEventListener("keydown",e=>{
 // ---------- Góc Yoga ----------
 const Y=(title,sec,pose,say)=>({title,sec,pose,say});
 const YOGA_STEPS=[
-Y("Ngồi yên, thở chậm",30,"seated","Ngồi thoải mái, lưng thẳng, hai tay chắp trước ngực. Nhắm mắt lại, hít vào thật chậm, cảm nhận lồng ngực mở ra. Thở ra dài và êm. Thêm một hơi nữa như vậy."),
-Y("Nghiêng người sang phải",20,"side","Đặt tay trái xuống thảm, tay phải vươn lên cao rồi nghiêng người sang phải. Giãn dài bên trái của thân, thở đều."),
-Y("Nghiêng người sang trái",20,"side","Đổi bên. Tay phải xuống thảm, tay trái vươn lên, nghiêng người sang trái. Thả lỏng vai và cổ."),
-Y("Ngồi vặn mình sang phải",20,"twist","Về giữa, hít vào vươn dài cột sống. Thở ra, vặn mình sang phải, mắt nhìn qua vai phải."),
-Y("Ngồi vặn mình sang trái",20,"twist","Về giữa, hít vào. Thở ra, vặn mình sang trái. Giữ hơi thở êm và đều."),
-Y("Mèo – bò",30,"table","Chống hai tay, hai gối thành tư thế bốn điểm. Thở ra, cuộn lưng lên như con mèo. Hít vào, võng lưng nhẹ, mở ngực nhìn về trước. Lặp lại chậm rãi ba vòng."),
-Y("Chùng chân thấp, nghiêng phải",25,"lunge","Bước chân phải lên trước, hai tay đặt trên gối phải, thân dựng thẳng. Giơ hai tay lên, rồi nghiêng người sang phải, giãn dài bên trái."),
-Y("Chó úp mặt",15,"dog","Hạ hai tay xuống thảm, bước chân phải ra sau, đẩy hông lên cao thành chó úp mặt. Gót chân hướng xuống thảm, lưng kéo dài."),
-Y("Chùng chân thấp, nghiêng trái",25,"lunge","Bước chân trái lên trước, tay đặt trên gối trái, thân dựng thẳng. Giơ tay lên, nghiêng người sang trái, thở đều."),
-Y("Chó úp mặt hoặc em bé",20,"child","Về chó úp mặt vài hơi. Nếu cổ tay hoặc vai khó chịu, hạ gối ngồi về gót chân, trán hướng xuống thảm trong tư thế em bé."),
-Y("Cuộn người đứng dậy",20,"standing","Đi hai tay về phía chân, gập người thả lỏng. Cuộn người lên thật chậm, đứng thẳng, chắp tay trước ngực, thở chậm một hơi."),
-Y("Khởi động vai",30,"shoulder","Thở ra, đưa hai tay ra trước, lưng trên tròn lại. Hít vào, kéo hai khuỷu tay ra sau, mở ngực. Lặp lại theo hơi thở, chậm và đều."),
-Y("Tay lên, gập người",20,"fold","Hít vào, hai tay vươn lên cao. Thở ra, gập người về trước, rồi nâng lưng phẳng, tay chống cẳng chân, kéo dài cột sống."),
-Y("Chùng thấp, mở ngực",25,"lunge","Bước chân trái ra sau, chùng thấp, hai tay vươn lên. Gập hai khuỷu tay mở ngực, ngẩng nhẹ. Rồi duỗi tay lên lại."),
-Y("Chó úp mặt",15,"dog","Hạ tay xuống, về chó úp mặt. Đẩy hông lên cao, thả lỏng cổ và vai."),
-Y("Rắn hổ mang",15,"cobra","Hạ hai gối, hạ ngực và cằm xuống thảm, rồi trượt người lên rắn hổ mang. Khuỷu tay hơi cong, vai xa tai, thở đều."),
-Y("Chó úp mặt, nâng chân trái",20,"dog","Đẩy về chó úp mặt. Nâng chân trái lên sau, hông giữ cân bằng, chân trụ vững."),
-Y("Chùng thấp chân trái trước",25,"lunge","Bước chân trái lên trước giữa hai tay, chùng thấp, hai tay vươn lên. Gập khuỷu tay mở ngực, rồi duỗi tay lên."),
-Y("Gập người, đứng dậy",20,"standing","Hạ tay, bước chân phải lên, gập người thả lỏng. Cuộn người đứng dậy, tay vươn lên cao."),
-Y("Tay lên, gập người",20,"fold","Thở ra, gập người về trước. Nâng lưng phẳng, kéo dài từ hông tới đỉnh đầu."),
-Y("Chùng thấp, mở ngực",25,"lunge","Bước chân phải ra sau, chùng thấp, hai tay vươn lên. Gập khuỷu tay mở ngực, rồi duỗi tay lên lại."),
-Y("Chó úp mặt",15,"dog","Hạ tay xuống, về chó úp mặt, thở chậm và sâu."),
-Y("Rắn hổ mang",15,"cobra","Hạ gối, hạ ngực và cằm, trượt lên rắn hổ mang. Mở ngực, thả lỏng vai."),
-Y("Chó úp mặt, nâng chân phải",20,"dog","Về chó úp mặt, nâng chân phải lên sau. Giữ hông cân, thở đều."),
-Y("Chùng thấp chân phải trước",25,"lunge","Bước chân phải lên trước, chùng thấp, hai tay vươn lên. Gập khuỷu tay mở ngực, rồi duỗi tay lên."),
-Y("Gập người, đứng dậy",20,"standing","Hạ tay, bước chân trái lên, gập người. Cuộn người đứng thẳng, chắp tay trước ngực."),
-Y("Thăng bằng cây, chân trái trụ",45,"tree","Đứng vững trên chân trái. Đặt gót chân phải vào cổ chân trái, hoặc cao hơn nếu vững, tránh ép vào đầu gối. Chắp tay, mắt nhìn một điểm cố định. Vững rồi thì giơ tay lên. Cần thì vịn tường."),
-Y("Thăng bằng cây, chân phải trụ",45,"tree","Đổi bên, đứng trên chân phải, chân trái đặt vào cổ chân hoặc cao hơn. Chắp tay, thở đều. Vững rồi giơ tay lên cao."),
-Y("Ghế, tấm ván, hạ người",35,"plank","Vào tư thế ghế, tay vươn lên, hông ngồi xuống sau. Gập người, lưng phẳng, bước ra sau thành tấm ván. Hạ người xuống một lần, hạ gối nếu cần, rồi đẩy lên."),
-Y("Chùng cao chân phải",30,"lunge","Về chó úp mặt, bước chân phải lên trước, gót sau nhấc cao, chùng sâu, tay vươn lên. Ngả ngực qua gối trước, hai tay đưa ra sau. Rồi đưa tay ra trước hình chữ Y, giữ thấp và vững."),
-Y("Vặn mở bên phải",25,"twist","Chống tay trái xuống thảm, tay phải vươn lên trời, vặn mở ngực sang phải. Mắt nhìn theo tay trên, thở đều."),
-Y("Tấm ván, chó úp mặt",15,"plank","Hạ tay xuống, về tấm ván, hạ người nhẹ nhàng, rồi đẩy hông lên chó úp mặt, nghỉ vài hơi."),
-Y("Chùng cao chân trái",30,"lunge","Bước chân trái lên trước, gót sau nhấc, chùng sâu, tay vươn lên. Ngả ngực qua gối trước, tay đưa ra sau. Rồi tay ra trước hình chữ Y, giữ vững."),
-Y("Vặn mở bên trái",25,"twist","Chống tay phải xuống, tay trái vươn lên, vặn mở ngực sang trái. Thở chậm, không ép sâu."),
-Y("Về đứng thẳng",35,"standing","Về tấm ván, hạ người, lên rắn hổ mang hoặc chó úp mặt. Bước lên đầu thảm, lưng phẳng, gập người, vào tư thế ghế, rồi đứng thẳng."),
-Y("Ghế, tấm ván, hạ người",35,"plank","Vòng hai. Tư thế ghế, gập người, lưng phẳng, bước ra tấm ván, hạ người xuống, lên chó úp mặt."),
-Y("Chùng cao chân phải",30,"lunge","Bước chân phải lên, chùng cao, tay vươn lên. Ngả ngực qua gối, tay ra sau, rồi tay chữ Y ra trước. Giữ chân sau khoẻ, hơi thở đều."),
-Y("Vặn mở bên phải",25,"twist","Tay trái chống sàn, tay phải lên trời, vặn mở sang phải."),
-Y("Tấm ván, chó úp mặt",15,"plank","Về tấm ván, hạ người chậm, rắn hổ mang nhẹ, rồi chó úp mặt."),
-Y("Chùng cao chân trái",30,"lunge","Bước chân trái lên, chùng cao, tay vươn lên. Ngả ngực, tay ra sau, rồi tay chữ Y. Giữ thấp, thở đều."),
-Y("Vặn mở bên trái",25,"twist","Tay phải chống sàn, tay trái lên trời, vặn mở sang trái."),
-Y("Chó úp mặt, nghỉ",30,"dog","Về tấm ván, hạ người, lên chó úp mặt. Hạ gối xuống thảm, ngồi lại, thở chậm vài hơi."),
-Y("Giãn hông bên phải",65,"pigeon","Đưa cẳng chân phải ra trước, chân trái duỗi thẳng ra sau, hông hướng về trước. Ngồi thẳng hoặc gập người xuống nếu thoải mái. Khó quá thì ngồi xếp chân, gập người về trước. Thả lỏng và thở sâu."),
-Y("Giãn hông bên trái",65,"pigeon","Đổi bên, cẳng chân trái ra trước, chân phải duỗi sau. Thả lỏng hông, thở chậm. Căng nhẹ là được, đau thì giảm độ sâu."),
-Y("Ngồi vặn mình sang phải",25,"twist","Ngồi xuống, đặt chân phải qua gối trái, vặn mình sang phải. Tay chống sau lưng, ngực mở, thở đều."),
-Y("Ngồi vặn mình sang trái",25,"twist","Đổi bên, chân trái qua gối phải, vặn mình sang trái. Giữ lưng dài."),
-Y("Gập người, chân phải duỗi",50,"seatfold","Duỗi chân phải, gót chân trái kéo vào gần người. Ngồi thẳng, hít vào vươn dài, thở ra gập người về phía chân phải. Chạm được bàn chân là tuỳ chọn, không cần cố."),
-Y("Gập người, chân trái duỗi",55,"seatfold","Đổi bên, duỗi chân trái, chân phải co vào. Vươn dài cột sống rồi gập người về trước, thả lỏng cổ và vai, thở sâu."),
-Y("Ngồi yên, thở chậm",45,"meditate","Ngồi xếp chân thoải mái, lưng thẳng, hai tay đặt nhẹ trên gối. Nhắm mắt, thở chậm và êm, cảm nhận toàn thân lắng xuống."),
-Y("Nằm thư giãn",90,"lie","Nằm ngửa, hai chân thả lỏng, hai tay xuôi theo thân, lòng bàn tay ngửa lên. Thả lỏng từng phần cơ thể, thở tự nhiên. Đây là phần thư giãn cuối bài."),
-Y("Ngồi dậy, kết thúc",20,"seated","Co hai gối, lăn người sang một bên, chống tay ngồi dậy thật chậm. Chắp tay trước ngực, hít một hơi sâu. Bài tập kết thúc, cảm ơn bạn đã tập cùng.")
+Y("Chào bài, kết nối hơi thở",31,"seated","Chào Anh đến với bài yoga toàn thân. Hôm nay mình đi theo trình tự: kết nối hơi thở, khởi động động, chuỗi tăng sức mạnh và giãn cơ, rồi thả lỏng sâu cuối bài. Ngồi yên, thả lỏng vai, bắt đầu chú ý vào hơi thở."),
+Y("Ngồi yên, thở chậm",40,"seated","Tìm tư thế ngồi thoải mái, chắp hai tay, nhắm mắt. Hình dung hơi thở đi xuống phổi, lồng ngực mở ra mọi hướng, cổ và vai vẫn mềm. Thở ra hết hơi. Hít vào chậm, thở ra còn chậm hơn, để hệ thần kinh dịu xuống."),
+Y("Nghiêng người sang trái",16,"side","Mở mắt, hai tay sang hai bên. Hít vào, đưa tay phải lên cao, ấn hông phải xuống, vươn dài toàn bộ thân phải qua đầu ngón tay."),
+Y("Nghiêng người sang phải",20,"side","Hạ tay xuống, đổi bên. Ấn hông trái xuống thảm, tay trái vươn lên và nghiêng qua. Cảm nhận hơi thở vào vùng sườn bên, mở và thả lỏng."),
+Y("Ngồi vặn mình sang phải",12,"twist","Tốt lắm. Giờ vặn mình sang phải: tay trái đặt ngoài gối phải, tay phải chống phía sau. Vươn dài cột sống rồi mới vặn."),
+Y("Ngồi vặn mình sang trái",12,"twist","Vặn sang trái. Ấn hai xương ngồi xuống, mở lồng ngực, hơi thở vẫn êm và đều."),
+Y("Mèo – bò",43,"table","Về giữa, chuyển sang chống tay và gối. Thở ra, cuộn tròn cột sống. Hít vào, duỗi lưng, mở ngực, giãn xương đòn. Thở ra cuộn lại, mở lưng dưới. Hít vào đổi chiều. Thêm một vòng nữa, chậm và có kiểm soát."),
+Y("Chùng chân phải trước, nghiêng bên",23,"lunge","Về tư thế trung tính, bước chân phải lên cạnh ngón tay cái. Tay đặt lên gối, nâng ngực, cuộn xương cụt xuống, nâng bụng lên, đưa một tay lên cao. Thở ra, vươn người sang bên."),
+Y("Chó úp mặt",13,"dog","Hít vào, trở lên. Hai tay xuống thảm, dựng ngón chân sau, nâng gối sau, bước về chó úp mặt, giãn dài lưng và chân."),
+Y("Chùng chân trái trước, nghiêng bên",24,"lunge","Hạ gối, bước chân trái lên cạnh tay trái. Tay lên gối, dựng người lên, cuộn xương cụt xuống, nâng mặt trước khung chậu, tay vươn cao. Giữ chiều dài vừa tạo, rồi giãn sang bên."),
+Y("Chó úp mặt",11,"dog","Trở lên, hai tay đặt lại xuống thảm, nâng gối sau, bước về chó úp mặt."),
+Y("Em bé",15,"child","Hạ gối, trượt về tư thế em bé, nghỉ. Bất cứ lúc nào chó úp mặt quá nặng cho cổ tay hay vai, Anh cứ thay bằng em bé như thế này."),
+Y("Đứng dậy, kết nối hơi thở",35,"standing","Đi tay về đầu thảm, cuộn người đứng dậy từng đốt sống một. Đứng yên, chắp tay, kết nối lại với hơi thở: hít vào chậm, sườn mở bốn hướng, vai và cổ vẫn yên; thở ra hết hơi."),
+Y("Khởi động vai",37,"shoulder","Mở mắt. Khởi động vai trước khi vào chuỗi: đan các ngón tay, kéo khuỷu tay về phía mặt, mở ngực. Thở ra, vươn tay về trước, lưng trên tròn lại. Lặp lại theo nhịp thở, hít vào mở, thở ra vươn."),
+Y("Tay lên, gập người",14,"fold","Vươn hai tay thẳng lên cao, dang tay và gập người về trước. Hít vào, tay lên cẳng chân, lưng phẳng, tìm chiều dài."),
+Y("Chùng thấp chân phải trước, tay xương rồng",19,"lunge","Bước chân trái ra sau, hạ gối xuống. Hít vào, nâng hai tay, ấn xuống qua mông trong khi vươn lên. Thở ra, kéo khuỷu tay thành thế xương rồng, nâng ngực. Hít vào, tay lên, chắp tay, nhìn lên."),
+Y("Chó úp mặt, rắn hổ mang",27,"cobra","Tay xuống, bước về chó úp mặt. Hạ gối, hạ ngực và cằm, trượt vào rắn hổ mang. Ngả lưng trên nhẹ, làm khỏe cơ giữ tư thế ở lưng, rất tốt cho vai và cổ. Hạ ngực xuống, chống người lên."),
+Y("Chó úp mặt, chùng chân trái trước",26,"lunge","Trượt về chó úp mặt. Ấn ụ ngón chân cái phải xuống, nâng chân trái lên sau, giãn và vươn dài. Bước chân lên cạnh tay, hạ gối sau, hít vào nâng người, tay lên. Thở ra kéo khuỷu tay, ngả lưng trên, nâng ngực. Hít vào vươn lại, chắp tay."),
+Y("Gập người, cuộn đứng dậy, gập lại",31,"fold","Đặt tay xuống, nâng gối sau, bước về đầu thảm, gập người. Cuộn người lên, đầu và cổ lên sau cùng. Dang tay, vươn cao hết mức, thở ra gập về trước. Hít vào lưng phẳng, tìm chiều dài."),
+Y("Chùng thấp chân trái trước, tay xương rồng",18,"lunge","Bước chân phải ra sau, hạ gối. Hít vào, nâng người, tay lên. Thở ra, kéo khuỷu tay ra sau, ngả lưng trên, nâng ngực. Hít vào, vươn lên, chắp tay."),
+Y("Chó úp mặt, rắn hổ mang",27,"cobra","Thở ra, tay xuống thảm, bước về chó úp mặt. Hạ gối, hạ ngực và cằm, trượt vào rắn hổ mang. Cảm nhận cơ lưng bật lên, tay giúp mở xương đòn, ngực trên mở rộng. Hạ ngực, về chó úp mặt."),
+Y("Chó úp mặt, chùng chân phải trước",22,"lunge","Giữ chó úp mặt, ấn ụ ngón chân cái trái, nâng chân phải lên sau, giãn và vươn. Bước chân lên cạnh ngón tay cái, hạ gối sau. Hít vào vươn lên, thở ra kéo tay xương rồng, nâng ngực. Hít vào tay lên, chắp tay."),
+Y("Gập người, đứng dậy",19,"standing","Tay xuống thảm, dựng ngón chân sau, nâng gối sau, bước chân sau lên trước, gập người. Cuộn người đứng dậy, vươn tay lên rồi hạ tay sang hai bên. Chuẩn bị tư thế thăng bằng."),
+Y("Thăng bằng cây, chân trái trụ",59,"tree","Nhớ đây là luyện tập, không cần hoàn hảo. Dồn trọng lượng vào chân trái, xoay đùi phải ra ngoài, đứng cao. Nếu được, trượt gót lên đùi; không thì giữ ở mức phù hợp với mình. Chắp tay, vững rồi thì thử nâng tay qua đầu. Kết nối hơi thở, cố định ánh mắt vào một điểm không di chuyển."),
+Y("Thăng bằng cây, chân phải trụ",52,"tree","Hạ tay xuống, hạ chân xuống. Dồn trọng lượng vào chân phải. Bắt đầu ở vị trí cơ bản, hoặc trượt gót lên điểm phù hợp trên chân. Tay chắp, tìm điểm nhìn cố định. Giữ ở đó, hoặc đưa tay lên qua đầu. Tốt lắm."),
+Y("Ghế, gập người, tấm ván",34,"plank","Hạ tay và chân xuống đầu thảm. Hít vào thế ghế, thở ra gập về trước. Hít vào lưng phẳng, tìm chiều dài, bước về tấm ván. Chống đẩy chậm: chống gối hoặc duỗi thẳng chân, tùy Anh chọn. Hạ ngực về phía sàn thật chậm, rồi nâng người lên, trượt về chó úp mặt."),
+Y("Chùng cao chân phải, vặn mở bên phải",28,"twist","Từ chó úp mặt, bước chân phải lên cạnh ngón tay cái, gót sau nâng, ấn qua gót phải, tay vươn lên. Tay sang hai bên, nghiêng người qua gối, giữ thấp, bụng chắc, tay vươn về trước thành chữ Y. Đặt tay trái xuống phẳng, vặn người, tay phải nâng lên."),
+Y("Tấm ván, chó úp mặt",21,"plank","Hạ tay phải xuống, bước về tấm ván. Chống đẩy tùy chọn, hoặc trượt thẳng về chó úp mặt. Chống gối hay duỗi chân đều được, chọn mức phù hợp với mình."),
+Y("Chùng cao chân trái, vặn mở bên trái",28,"twist","Từ chó úp mặt, bước chân trái lên. Chùng cao, ấn qua gót, tay vươn lên. Tay sang bên, ngực nghiêng qua gối, tay vươn ra sau. Giữ thấp, tay vươn về trước thành thế rộng, vai sau khỏe. Đặt tay phải xuống, vặn mở, để ngực mở theo."),
+Y("Tấm ván, chó ngửa mặt, chó úp mặt",39,"cobra","Hạ tay xuống, bước về tấm ván. Hạ xuống thế ván thấp, chống gối hoặc duỗi chân, rồi vào chó ngửa mặt hoặc rắn hổ mang. Gối có thể chạm sàn; nếu lưng dưới ổn thì nâng gối lên. Giãn về chó úp mặt, tìm lại hơi thở, giữ bình tĩnh."),
+Y("Về đầu thảm, ghế, đứng thẳng",21,"chair","Nhìn giữa hai tay, bước hoặc nhảy nhẹ về đầu thảm. Hít vào tìm chiều dài, thở ra gập về trước. Ngồi vào thế ghế, tay nâng lên, đứng về tư thế núi."),
+Y("Ghế, gập người, tấm ván",27,"plank","Vòng hai. Hít vào thế ghế, thở ra gập về trước. Hít vào lưng phẳng. Bước ra sau, hạ xuống chống đẩy chậm, duỗi chân hoặc chống gối tùy chọn. Chó ngửa mặt hít vào, chó úp mặt thở ra."),
+Y("Chùng cao chân phải, vặn mở bên phải",26,"twist","Bước chân phải lên, chiến binh một hoặc chùng cao giữ thăng bằng với gót sau nâng. Tay vươn lên. Ngực nghiêng qua gối, tay vươn ra sau. Tay về trước thành chữ Y, đặt tay trái xuống, vặn người."),
+Y("Tấm ván, rắn hổ mang, chó úp mặt",18,"cobra","Hạ tay phải xuống, bước về tấm ván. Hạ xuống chậm và có kiểm soát. Rắn hổ mang hoặc chó ngửa mặt, hít vào. Chó úp mặt, thở ra."),
+Y("Chùng cao chân trái, vặn mở bên trái",23,"twist","Bước chân trái lên cạnh ngón tay cái, hít vào nâng người vào chùng cao. Thở ra, nghiêng qua gối, tay vươn ra sau. Tay về trước thành chữ Y, đặt tay xuống, vặn và mở người."),
+Y("Tấm ván, chó ngửa mặt, chó úp mặt",36,"dog","Hạ tay trái xuống, bước về tấm ván, hạ xuống chậm và có kiểm soát. Hít vào chó ngửa mặt hoặc rắn hổ mang. Thở ra chó úp mặt, giãn dài ra sau, thở đều."),
+Y("Giãn hông bên phải",70,"pigeon","Giờ vào biến thể chim bồ câu giãn hông: chim bồ câu một chân, hoặc ngồi khoanh chân gập về trước, hoặc nằm ngửa mắt cá đặt lên gối. Chọn biến thể hợp với cơ thể mình, thả lỏng, thở chậm, để hông mở dần."),
+Y("Giãn hông bên trái",72,"pigeon","Tốt lắm, đổi bên. Cùng biến thể như bên trước, hoặc điều chỉnh cho phù hợp. Thả lỏng vai, hàm và hơi thở, ở lại với cảm giác giãn."),
+Y("Ngồi vặn mình sang phải",31,"twist","Ngồi sang hông trái, đưa chân phải vòng qua, bắt chéo mắt cá phải ra ngoài gối trái, vặn mình sang phải. Vươn dài cột sống, thở êm."),
+Y("Ngồi vặn mình sang trái",26,"twist","Thả lỏng và đổi bên. Bắt chéo mắt cá trái ra ngoài gối phải, vặn sang trái, ngực mở, hơi thở đều."),
+Y("Gập người, chân phải duỗi",65,"seatfold","Thả lỏng, vào thế gập một chân: gót trái kéo về phía xương mu, chân phải duỗi thẳng. Hít vào ngồi cao. Thở ra, nghiêng người về trước, đẩy nếp gấp hông phải ra sau, trượt dài trên chân. Nếu cột sống gập đều và chạm được bàn chân thì tốt; nếu không, cứ ngồi cao, với nhiều người chỉ ngồi cao ở thế này đã là giãn rất tốt."),
+Y("Gập người, chân trái duỗi",83,"seatfold","Trở lên, đổi bên: gót phải kéo về phía xương mu, ngồi cao, gập về trước ở mức phù hợp. Thở chậm, không ép, để lưng và chân sau giãn dần theo từng hơi thở ra."),
+Y("Ngồi yên, thở chậm",66,"meditate","Trở lên, ngồi xếp chân một lúc: gót trái vào hõm giữa mắt cá và gót phải, ngón chân vào nếp gấp chân. Ngồi thẳng và cao, tay bắt ấn trí tuệ, đầu ngón cái chạm đầu ngón trỏ, ba ngón còn lại duỗi ra. Quan sát hơi thở, cảm nhận năng lượng tốt đang lưu thông khắp cơ thể, sự bình tĩnh và tràn đầy sinh lực sau buổi tập."),
+Y("Nằm thư giãn",120,"lie","Nếu có thời gian, hãy dành vài phút nằm thư giãn. Nằm ngửa, tay chân thả lỏng tự nhiên, nhắm mắt, để cơ thể hấp thụ toàn bộ buổi tập. Hơi thở tự nhiên, không điều khiển."),
+Y("Ngồi dậy, kết thúc",12,"seated","Gập gối, lăn người sang một bên, chống người ngồi dậy. Cảm ơn Anh đã tập cùng. Namaste.")
 ];
 const MUSCLES={
 seated:"cơ bụng sâu",
@@ -680,7 +674,7 @@ function resetYoga(){
  $("yogaStepMeta").textContent="Bước 0/"+YOGA_STEPS.length;
  $("yogaStartBtn").textContent="▶ Bắt đầu";$("yogaDone").textContent="";voiceNoteUpdate();
 }
-const YOGA_GROUPS=[[0,"Khởi động"],[12,"Chuỗi đứng hai bên"],[26,"Thăng bằng cây"],[28,"Chùng cao vặn mình"],[42,"Giãn hông và gập người trên sàn"],[48,"Thư giãn kết thúc"]];
+const YOGA_GROUPS=[[0,"Khởi động ngồi"],[6,"Chuỗi chùng chân"],[12,"Đứng và chuỗi hai bên"],[23,"Thăng bằng cây"],[25,"Chùng cao vặn mình"],[36,"Giãn sâu trên sàn"],[42,"Thư giãn kết thúc"]];
 function renderYogaToc(){
  let html="";
  YOGA_STEPS.forEach((st,i)=>{
