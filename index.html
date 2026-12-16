@@ -58,7 +58,10 @@ h1{font-size:clamp(38px,6vw,64px);line-height:1.04;margin:0;letter-spacing:-.035
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .toggles{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:14px}
 .toggles label{display:flex;gap:6px;align-items:center;min-height:32px}
-.info h2{margin:0 0 4px;font-size:24px}.info h3{margin:18px 0 6px;font-size:16px}
+.info h2{margin:0 0 4px;font-size:24px}
+.info-image{margin:14px 0 4px}
+.info-image img{width:100%;display:block;border-radius:18px;border:1px solid var(--line)}
+.info-image figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:8px;line-height:1.5}.info h3{margin:18px 0 6px;font-size:16px}
 .info p,.info li{color:#3d4f46}.info ul,.info ol{margin:6px 0;padding-left:22px}
 .source{background:var(--accent2);border-radius:14px;padding:14px 16px;margin-top:16px;font-size:14px}
 .safety{background:var(--warn);border-radius:14px;padding:12px 16px;margin-top:12px;font-size:14px}
@@ -199,6 +202,7 @@ body:has(#practice:not(.hidden)) .hero,body:has(#yogaPractice:not(.hidden)) .her
 <span class="tag" id="infoTag"></span>
 <h2 id="infoTitle"></h2>
 <p id="infoPurpose"></p>
+<figure class="info-image hidden" id="infoImage"><img src="assets/tieu-chu-thien.webp" alt="Hình giải phẫu người thật ngồi thiền trên thảm, đường khí phát sáng đi vòng tiểu chu thiên"><figcaption>Đường khí: đan điền → hội âm → vĩ lư → giáp tích → ngọc chẩm → bách hội → mạch Nhâm → về đan điền.</figcaption></figure>
 <h3>Cách tập</h3>
 <ol id="infoSteps"></ol>
 <div class="safety"><strong>Lưu ý an toàn:</strong> <span id="infoSafety"></span></div>
@@ -389,6 +393,7 @@ function openExercise(id){
  $("infoTitle").textContent=current.title;$("infoPurpose").textContent=current.purpose;
  $("infoSteps").innerHTML=current.steps.map(s=>`<li>${s}</li>`).join("");
  $("infoSafety").textContent=current.safety;$("infoSource").textContent=current.source;
+ $("infoImage").classList.toggle("hidden",current.id!=="tieu-chu-thien");
  renderChips();reset();voiceBreathNoteUpdate();window.scrollTo({top:0});
 }
 function renderChips(){
