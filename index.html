@@ -44,9 +44,10 @@ h1{font-size:clamp(38px,6vw,64px);line-height:1.04;margin:0;letter-spacing:-.035
 .ring{fill:none;stroke:var(--accent);stroke-width:10;stroke-linecap:round}
 .disc{position:absolute;inset:13%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bfe3d2,#5da985);opacity:.9;transform:scale(.72);will-change:transform}
 .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
-.phase{font-size:20px;font-weight:800;min-height:30px}
+.phase{font-size:22px;font-weight:800;min-height:32px;text-align:center;line-height:1.3}
 .count{font-size:64px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-.hint{color:var(--muted);font-size:14px;min-height:22px;max-width:220px}
+.hint:empty{display:none}
+.hint{color:var(--accent-dark);background:var(--accent2);border-radius:14px;padding:10px 16px;font-size:15px;line-height:1.55;min-height:24px;max-width:540px;margin:4px auto 0;text-align:center}
 .meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums;font-weight:600;margin:10px 0}
 .meta span{background:var(--accent2);border-radius:10px;padding:5px 10px;font-size:14px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
@@ -132,15 +133,15 @@ body:has(#practice:not(.hidden)) .hero,body:has(#yogaPractice:not(.hidden)) .her
 .breath-practice .stage{padding:22px}
 .breath-practice .circlebox{width:min(470px,82%)}
 .breath-practice .count{font-size:88px}
-.breath-practice .phase{font-size:25px}
+.breath-practice .phase{font-size:27px}
 }
 @media(max-width:640px){
 .breath-practice{gap:12px}
 .breath-practice .panel{padding:14px}
 .breath-practice .circlebox{width:min(238px,64vw);margin:2px auto}
 .breath-practice .count{font-size:44px}
-.breath-practice .phase{font-size:17px;min-height:24px}
-.breath-practice .hint{font-size:13px;min-height:18px}
+.breath-practice .phase{font-size:19px;min-height:26px}
+.breath-practice .hint{font-size:14px;padding:8px 12px}
 .breath-practice .meta{margin:6px 0}
 .breath-practice .meta span{font-size:12.5px;padding:4px 8px}
 .breath-practice .chips{margin:8px 0;gap:6px}
@@ -198,11 +199,13 @@ body:has(#practice:not(.hidden)) .hero,body:has(#yogaPractice:not(.hidden)) .her
 <button class="back" id="backBtn">← Tất cả bài tập</button>
 <div class="practice breath-practice">
 <div class="panel stage">
+<div class="phase" id="phase">Sẵn sàng</div>
 <div class="circlebox">
 <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="ring-bg" cx="100" cy="100" r="90"></circle><circle class="ring" id="ring" cx="100" cy="100" r="90"></circle></svg>
 <div class="disc" id="disc"></div>
-<div class="center"><div class="phase" id="phase">Sẵn sàng</div><div class="count" id="count">–</div><div class="hint" id="hint"></div></div>
+<div class="center"><div class="count" id="count">–</div></div>
 </div>
+<div class="hint" id="hint"></div>
 <div class="meta"><span id="mCycle">Vòng 0/0</span><span id="mElapsed">Đã tập 0:00</span><span id="mRemain">Còn lại 0:00</span></div>
 <div class="chips" id="chips" role="group" aria-label="Chọn thời lượng hoặc số vòng"></div>
 <div class="controls">
@@ -289,7 +292,7 @@ body:has(#practice:not(.hidden)) .hero,body:has(#yogaPractice:not(.hidden)) .her
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const P=(label,sec,type,hint)=>({label,sec,type,hint:hint||""});
+const P=(label,sec,type,hint,say)=>({label,sec,type,hint:hint||"",say:say||""});
 const EXERCISES=[
 {id:"dan-dien",title:"Thở đan điền 5–6",tag:"Dưỡng sinh",tagClass:"mixed",rhythm:"Hít 5 giây · Thở 6 giây",
  desc:"Bài chính: thở bụng chậm, ý đặt ở đan điền dưới rốn.",purpose:"Làm chậm nhịp thở, thả lỏng cơ sàn chậu, là nền cho hô hấp và dẫn khí trong các bài còn lại.",
@@ -341,10 +344,18 @@ const EXERCISES=[
  phases:[P("Hít vào",4,"in","Nhẹ và êm"),P("Thở ra",6,"out","Dài và nhẹ")],options:[["10 hơi",10],["20 hơi",20],["30 hơi",30],["50 hơi",50]],mode:"cycles",defaultOption:2},
 {id:"khai-mo-luan-xa",title:"Khai mở luân xa",tag:"Thiền · luân xa",tagClass:"mixed",rhythm:"7 luân xa · 20 giây mỗi luân xa",
  desc:"Thở chậm, đưa ý đi từ luân xa gốc lên đỉnh đầu, mỗi luân xa một màu sáng.",purpose:"Thư giãn, cân bằng thân tâm theo cách thiền luân xa; ý ở đâu, hơi thở êm ở đó.",
- steps:["Ngồi thẳng trên thảm, nhắm mắt, thở bụng chậm và tự nhiên suốt bài.","Màn hình hiện từng luân xa: đưa ý tới vị trí đó, hình dung một quả cầu sáng đúng màu của luân xa đang xoay êm.","Hít vào, cảm nhận ánh sáng rõ hơn; thở ra, thả lỏng vùng cơ quanh luân xa.","Đi hết 7 luân xa từ gốc lên đỉnh đầu, rồi thu công: cảm nhận cả trục sáng dọc cơ thể, mở mắt chậm rãi."],
+ steps:["Ngồi thẳng trên thảm, nhắm mắt, thở bụng chậm và tự nhiên suốt bài.","Nghe lời dẫn của huấn luyện viên: mỗi luân xa được giới thiệu vị trí tập trung, màu sắc và nhịp hít vào, thở ra; 5 giây cuối voice đếm ngược để bắt nhịp chuyển luân xa.","Hít vào, cảm nhận ánh sáng rõ hơn; thở ra, thả lỏng vùng cơ quanh luân xa.","Đi hết 7 luân xa từ gốc lên đỉnh đầu, rồi thu công: cảm nhận cả trục sáng dọc cơ thể, mở mắt chậm rãi."],
  safety:"Chỉ là thiền thư giãn, không thay điều trị y tế. Chóng mặt, hồi hộp hoặc cảm xúc dâng mạnh thì mở mắt, thở thường, đặt hai chân chạm sàn và dừng bài.",
  source:"Bảy luân xa và màu sắc theo truyền thống yoga Ấn Độ và thiền luân xa hiện đại; mỗi luân xa 20 giây là nhịp đếm của trang này.",
- phases:[P("Luân xa 1 · Gốc",20,"point","Đỏ · đáy cột sống, vững chãi"),P("Luân xa 2 · Xương cùng",20,"point","Cam · dưới rốn, mềm mại"),P("Luân xa 3 · Đám rối mặt trời",20,"point","Vàng · trên rốn, tự tin"),P("Luân xa 4 · Tim",20,"point","Xanh lá · giữa ngực, yêu thương"),P("Luân xa 5 · Cổ họng",20,"point","Xanh dương · cổ họng, thông suốt"),P("Luân xa 6 · Giữa trán",20,"point","Chàm · giữa hai mày, sáng rõ"),P("Luân xa 7 · Đỉnh đầu",20,"point","Tím · đỉnh đầu, tĩnh lặng"),P("Thu công",20,"point","Cả trục sáng, thở êm, mở mắt chậm")],
+ phases:[
+P("Luân xa 1 · Gốc",20,"point","Tập trung vào đáy cột sống, vùng hội âm · màu đỏ · cảm giác vững chãi, an toàn","Luân xa một, luân xa gốc, màu đỏ. Đưa ý xuống đáy cột sống, vùng hội âm. Cảm nhận sức nặng cơ thể chạm thảm. Hít vào, quả cầu đỏ sáng lên. Thở ra, thả lỏng hông và hai chân. Vững chãi, an toàn."),
+P("Luân xa 2 · Xương cùng",20,"point","Tập trung vào vùng dưới rốn, xương cùng · màu cam · cảm giác mềm mại, dòng chảy êm","Luân xa hai, luân xa xương cùng, màu cam. Đưa ý tới vùng dưới rốn. Hít vào, ánh cam lan ấm vùng bụng dưới. Thở ra, thả lỏng thắt lưng và hông. Mềm mại như dòng nước êm."),
+P("Luân xa 3 · Đám rối mặt trời",20,"point","Tập trung vào vùng trên rốn, dưới xương ức · màu vàng · cảm giác ấm, tự tin","Luân xa ba, đám rối mặt trời, màu vàng. Đưa ý tới vùng trên rốn. Hít vào, lửa vàng sáng ấm giữa bụng. Thở ra, vai và ngực mềm xuống. Tự tin, vững vàng từ bên trong."),
+P("Luân xa 4 · Tim",20,"point","Tập trung vào giữa ngực, vùng tim · màu xanh lá · cảm giác mở, yêu thương","Luân xa bốn, luân xa tim, màu xanh lá. Đưa ý tới giữa ngực. Hít vào, lồng ngực mở, ánh xanh lan rộng. Thở ra, thả lỏng vai và hai tay. Yêu thương, nhẹ nhõm."),
+P("Luân xa 5 · Cổ họng",20,"point","Tập trung vào vùng cổ họng · màu xanh dương · cảm giác thông suốt, nhẹ nhàng","Luân xa năm, luân xa cổ họng, màu xanh dương. Đưa ý tới vùng cổ họng. Hít vào, cổ họng mát và thông. Thở ra, thả lỏng hàm, lưỡi và gáy. Nhẹ nhàng, rõ ràng."),
+P("Luân xa 6 · Giữa trán",20,"point","Tập trung vào điểm giữa hai mày · màu chàm · cảm giác sáng rõ, tĩnh tại","Luân xa sáu, giữa trán, màu chàm. Đưa ý tới điểm giữa hai mày. Hít vào, ánh chàm sáng rõ. Thở ra, thả lỏng trán và mắt. Tĩnh tại, sáng suốt."),
+P("Luân xa 7 · Đỉnh đầu",20,"point","Tập trung vào đỉnh đầu · màu tím · cảm giác tĩnh lặng, nhẹ bẫng","Luân xa bảy, đỉnh đầu, màu tím. Đưa ý lên đỉnh đầu. Hít vào, ánh tím mở lên trên. Thở ra, toàn thân nhẹ bẫng. Tĩnh lặng, thư thái."),
+P("Thu công",20,"point","Cảm nhận cả trục sáng từ gốc lên đỉnh đầu · thở êm · mở mắt chậm","Thu công. Cảm nhận cả trục sáng dọc cơ thể, từ gốc lên đỉnh đầu. Thở êm vài hơi. Xoa nhẹ hai tay, áp lên mắt. Rồi mở mắt chậm rãi.")],
  options:[["1 vòng",1],["2 vòng",2],["3 vòng",3]],mode:"cycles"}
 ];
 
@@ -448,10 +459,10 @@ function draw(elapsed){
  const remain=Math.max(1,Math.ceil(phase.sec-tInPhase));
  if(state==="running"&&key!==lastPhaseKey){
    if(lastPhaseKey!==""){beep(phase.type==="in"?740:phase.type==="out"?520:620);buzz()}
-   speakBreath(phase.label+", "+(NUM_VI[remain]||remain));
+   speakBreath(phase.say||(phase.label+", "+(NUM_VI[remain]||remain)));
    lastSpokenKey=key+"-"+remain;
  }else if(state==="running"&&lastSpokenKey!==key+"-"+remain){
-   speakBreath(NUM_VI[remain]||String(remain));
+   if(!phase.say||remain<=5)speakBreath(NUM_VI[remain]||String(remain));
    lastSpokenKey=key+"-"+remain;
  }
  lastPhaseKey=key;
