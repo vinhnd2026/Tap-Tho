@@ -617,6 +617,7 @@ function drawYoga(elapsed,forceSpeak){
  for(let i=0;i<YOGA_STEPS.length;i++){if(elapsed<YOGA_STARTS[i]+YOGA_STEPS[i].sec){idx=i;break}}
  const step=YOGA_STEPS[idx],tIn=elapsed-YOGA_STARTS[idx];
  if(idx!==yogaLastStep||forceSpeak){
+   const keepY=window.scrollY;
    yogaLastStep=idx;
    $("yogaPose").innerHTML=yogaPoseImg(step);
    $("yogaMuscles").innerHTML="<b>Cơ tô xanh đang hoạt động:</b> "+(MUSCLES[step.pose]||"");
@@ -626,6 +627,8 @@ function drawYoga(elapsed,forceSpeak){
    const nowEl=document.querySelector("#yogaStepList .stepitem.now");
    if(nowEl&&yogaState==="running"){const list=$("yogaStepList");list.scrollTop=Math.max(0,nowEl.offsetTop-list.clientHeight/2+nowEl.offsetHeight/2)}
    if(yogaState==="running")speakYoga(step);
+   if(window.scrollY!==keepY)window.scrollTo(0,keepY);
+   requestAnimationFrame(()=>{if(window.scrollY!==keepY)window.scrollTo(0,keepY)});
  }
  $("yogaCount").textContent=yogaState==="done"?"✓":String(Math.ceil(step.sec-tIn));
  $("yogaStepMeta").textContent="Bước "+(idx+1)+"/"+YOGA_STEPS.length;
