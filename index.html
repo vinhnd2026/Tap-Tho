@@ -185,7 +185,7 @@ body:has(#practice:not(.hidden)) .hero,body:has(#yogaPractice:not(.hidden)) .her
 <div class="circlebox">
 <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="ring-bg" cx="100" cy="100" r="90"></circle><circle class="ring" id="ring" cx="100" cy="100" r="90"></circle></svg>
 <div class="disc" id="disc"></div>
-<div class="center"><div class="phase" id="phase">Sẵn sàng</div><div class="count" id="count">–</div><div class="hint" id="hint">Chọn thời lượng rồi bấm Bắt đầu</div></div>
+<div class="center"><div class="phase" id="phase">Sẵn sàng</div><div class="count" id="count">–</div><div class="hint" id="hint"></div></div>
 </div>
 <div class="meta"><span id="mCycle">Vòng 0/0</span><span id="mElapsed">Đã tập 0:00</span><span id="mRemain">Còn lại 0:00</span></div>
 <div class="chips" id="chips" role="group" aria-label="Chọn thời lượng hoặc số vòng"></div>
@@ -216,7 +216,7 @@ body:has(#practice:not(.hidden)) .hero,body:has(#yogaPractice:not(.hidden)) .her
 </section>
 
 <section id="yogaHome" class="hidden" aria-label="Góc Yoga">
-<div class="section-head"><h2>Góc Yoga</h2><p>Voice tiếng Việt · hình giải phẫu cơ</p></div>
+<div class="section-head"><h2>Góc Yoga</h2></div>
 <div class="grid">
 <button class="card" id="yogaCard"><span class="tag">Yoga · Toàn thân</span><h2>Bài 1: Yoga toàn thân, giãn và khỏe</h2><p>Khởi động ngồi, chuỗi đứng hai bên, thăng bằng cây, chùng cao vặn mình, giãn hông và gập người trên sàn, kết thúc bằng ngồi yên và nằm thư giãn.</p><div class="rhythm">Khoảng 24 phút · 51 bước · voice tiếng Việt</div></button>
 </div>
@@ -485,7 +485,7 @@ function reset(){
  stopTimer();stopVoice();state="idle";elapsedBefore=0;lastPhaseKey="";lastSpokenKey="";
  setupTotals();draw(0);
  $("phase").textContent="Sẵn sàng";$("count").textContent="–";
- $("hint").textContent="Chọn thời lượng rồi bấm Bắt đầu";
+ $("hint").textContent="";
  $("mCycle").textContent=(current.countBreaths?"Hơi ":"Vòng ")+"0/"+totalCycles;
  $("startBtn").textContent="▶ Bắt đầu";$("doneMsg").textContent="";
 }
