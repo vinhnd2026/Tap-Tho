@@ -92,9 +92,13 @@ footer{color:var(--muted);font-size:13px;margin-top:44px;padding-top:20px;border
 .progress i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px}
 .nextstep{color:var(--muted);font-size:14px;min-height:22px}
 select{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:6px 8px;background:#fff}
-.steplist{max-height:300px;overflow:auto;font-size:14px}
-.steplist li{padding:2px 0}
-.steplist li.now{font-weight:800;color:var(--accent)}
+.steplist{max-height:none;overflow:auto;font-size:14.5px;list-style:none;padding:0;margin:6px 0 0;scrollbar-width:thin}
+.steplist .stepgroup{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:16px 0 6px;padding:0 8px}
+.steplist .stepgroup:first-child{margin-top:2px}
+.steplist .stepitem{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:6px 8px;color:inherit;line-height:1.45}
+.steplist .stepitem:hover{background:var(--accent2)}
+.steplist .stepitem .stime{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.steplist .stepitem.now{font-weight:800;color:var(--accent);background:var(--accent2)}
 @media(max-width:640px){.topbar-inner{padding:10px 14px}.brand{font-size:16px}.tab{padding:8px 14px;font-size:14px}.hero{padding:30px 0 4px}.wrap{padding:4px 14px 44px}.panel{padding:18px}.section-head{flex-direction:column;align-items:flex-start;gap:2px}.posebox{height:290px}.stat{min-width:0;flex:1;padding:9px 12px}.stats{gap:8px}}
 @media(min-width:900px){
 .yoga-practice{grid-template-columns:1fr 1fr;gap:22px}
@@ -104,7 +108,7 @@ select{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:6p
 .practice .info .tag{align-self:flex-start}
 .breath-practice .stage{display:flex;flex-direction:column;justify-content:center}
 .yoga-practice .stage{align-content:center}
-.practice .info .steplist{flex:1;min-height:0}
+.practice .info .steplist{flex:1 1 0;min-height:220px}
 .practice .info .source{margin-top:auto}
 }
 body:has(#practice:not(.hidden)) .hero,body:has(#yogaPractice:not(.hidden)) .hero{display:none}
@@ -148,7 +152,7 @@ body:has(#practice:not(.hidden)) .hero,body:has(#yogaPractice:not(.hidden)) .her
 .yoga-practice .btn{padding:10px 16px;min-height:44px;font-size:14.5px}
 .yoga-practice .toggles{margin-top:8px;font-size:13px;gap:10px}
 .yoga-practice .info h2{font-size:20px}
-.yoga-practice .steplist{max-height:190px}
+.yoga-practice .steplist{max-height:260px}
 }
 @media(prefers-reduced-motion:reduce){.card{transition:none}.disc{transition:none}}
 </style>
@@ -261,7 +265,7 @@ body:has(#practice:not(.hidden)) .hero,body:has(#yogaPractice:not(.hidden)) .her
 <li>Đang mang thai, mới phẫu thuật, hoặc có bệnh nền: hỏi ý kiến bác sĩ trước khi tập theo bài này.</li>
 </ul>
 <div class="safety"><strong>Lưu ý an toàn:</strong> Giữ hơi thở đều, không nín thở khi giữ tư thế. Căng nhẹ là được, đau là tín hiệu dừng.</div>
-<h3>Các bước trong bài</h3>
+<h3>Mục lục bài tập</h3>
 <ol class="steplist" id="yogaStepList"></ol>
 </article>
 </div>
@@ -601,7 +605,9 @@ function drawYoga(elapsed,forceSpeak){
    $("yogaMuscles").innerHTML="<b>Cơ đang hoạt động:</b> "+(MUSCLES[step.pose]||"");
    $("yogaTitle").textContent=step.title;
    $("yogaSay").textContent=step.say;
-   document.querySelectorAll("#yogaStepList li").forEach((li,i)=>li.classList.toggle("now",i===idx));
+   document.querySelectorAll("#yogaStepList .stepitem").forEach((li,i)=>li.classList.toggle("now",i===idx));
+   const nowEl=document.querySelector("#yogaStepList .stepitem.now");
+   if(nowEl&&yogaState==="running")nowEl.scrollIntoView({block:"nearest"});
    if(yogaState==="running")speakYoga(step);
  }
  $("yogaCount").textContent=yogaState==="done"?"✓":String(Math.ceil(step.sec-tIn));
@@ -652,6 +658,26 @@ function resetYoga(){
  $("yogaStepMeta").textContent="Bước 0/"+YOGA_STEPS.length;
  $("yogaStartBtn").textContent="▶ Bắt đầu";$("yogaDone").textContent="";voiceNoteUpdate();
 }
+const YOGA_GROUPS=[[0,"Khởi động"],[12,"Chuỗi đứng hai bên"],[26,"Thăng bằng cây"],[28,"Chùng cao vặn mình"],[42,"Giãn hông và gập người trên sàn"],[48,"Thư giãn kết thúc"]];
+function renderYogaToc(){
+ let html="";
+ YOGA_STEPS.forEach((st,i)=>{
+   const g=YOGA_GROUPS.find(g=>g[0]===i);
+   if(g)html+='<li class="stepgroup">'+g[1]+"</li>";
+   html+='<li><button class="stepitem" data-i="'+i+'"><span>'+(i+1)+". "+st.title+'</span><span class="stime">'+st.sec+" giây</span></button></li>";
+ });
+ $("yogaStepList").innerHTML=html;
+ document.querySelectorAll("#yogaStepList .stepitem").forEach(b=>b.onclick=()=>jumpToStep(+b.dataset.i));
+}
+function jumpToStep(idx){
+ yogaElapsedBefore=YOGA_STARTS[idx]+0.01;yogaLastStep=-1;
+ if(yogaState==="idle"||yogaState==="done")yogaState="paused";
+ if(yogaState==="running")yogaStartStamp=performance.now();
+ $("yogaDone").textContent="";
+ $("yogaStartBtn").textContent=yogaState==="running"?"⏸ Tạm dừng":"▶ Tiếp tục";
+ drawYoga(yogaElapsedBefore,true);
+ if(yogaState==="running"){cancelAnimationFrame(yogaRaf);tickYoga()}
+}
 function jumpYoga(delta){
  const e=yogaElapsedNow();let idx=drawYoga(e);
  idx=Math.max(0,Math.min(YOGA_STEPS.length-1,idx+delta));
@@ -677,7 +703,7 @@ $("tabYoga").onclick=()=>showTab("yoga");
 $("yogaCard").onclick=()=>{
  Object.keys(MUSCLES).forEach(k=>{const im=new Image();im.src="assets/"+k+".webp"});
  $("yogaHome").classList.add("hidden");$("yogaPractice").classList.remove("hidden");
- $("yogaStepList").innerHTML=YOGA_STEPS.map((s,i)=>"<li>"+s.title+" · "+s.sec+" giây</li>").join("");
+ renderYogaToc();
  resetYoga();window.scrollTo({top:0});
 };
 $("yogaBackBtn").onclick=()=>{if(yogaState==="running")startPauseYoga();stopVoice();$("yogaPractice").classList.add("hidden");$("yogaHome").classList.remove("hidden");renderStats();window.scrollTo({top:0})};
