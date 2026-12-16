@@ -35,7 +35,7 @@ h1{font-size:clamp(38px,6vw,64px);line-height:1.04;margin:0;letter-spacing:-.035
 .hidden{display:none!important}
 .back{background:none;border:0;color:var(--accent);font-weight:700;padding:8px 0;font-size:16px}
 .practice{display:grid;grid-template-columns:1fr;gap:18px;margin-top:6px}
-@media(min-width:860px){.practice{grid-template-columns:460px 1fr;align-items:start}}
+@media(min-width:860px){.practice{grid-template-columns:1fr 1fr;align-items:stretch}}
 .panel{background:var(--card);border:1px solid rgba(226,232,226,.9);border-radius:26px;padding:24px;box-shadow:var(--shadow)}
 .stage{text-align:center}
 .circlebox{position:relative;width:min(300px,78vw);aspect-ratio:1;margin:8px auto}
@@ -97,10 +97,15 @@ select{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:6p
 .steplist li.now{font-weight:800;color:var(--accent)}
 @media(max-width:640px){.topbar-inner{padding:10px 14px}.brand{font-size:16px}.tab{padding:8px 14px;font-size:14px}.hero{padding:30px 0 4px}.wrap{padding:4px 14px 44px}.panel{padding:18px}.section-head{flex-direction:column;align-items:flex-start;gap:2px}.posebox{height:290px}.stat{min-width:0;flex:1;padding:9px 12px}.stats{gap:8px}}
 @media(min-width:900px){
-.yoga-practice{grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:22px}
+.yoga-practice{grid-template-columns:1fr 1fr;gap:22px}
 .yoga-practice .stage{padding:18px}
 .yoga-practice .posebox{height:min(50vh,500px);min-height:410px}
-.yoga-practice .info{position:sticky;top:84px;max-height:calc(100vh - 104px);overflow:auto}
+.practice .info{display:flex;flex-direction:column}
+.practice .info .tag{align-self:flex-start}
+.breath-practice .stage{display:flex;flex-direction:column;justify-content:center}
+.yoga-practice .stage{align-content:center}
+.practice .info .steplist{flex:1;min-height:0}
+.practice .info .source{margin-top:auto}
 }
 body:has(#practice:not(.hidden)) .hero,body:has(#yogaPractice:not(.hidden)) .hero{display:none}
 .yoga-practice .stage{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center;text-align:left}
@@ -108,12 +113,11 @@ body:has(#practice:not(.hidden)) .hero,body:has(#yogaPractice:not(.hidden)) .her
 .yoga-practice .yogatitle{text-align:left}
 .yoga-practice .yogacount{text-align:right}
 @media(min-width:900px){
-.breath-practice{grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:22px}
+.breath-practice{grid-template-columns:1fr 1fr;gap:22px}
 .breath-practice .stage{padding:22px}
 .breath-practice .circlebox{width:min(470px,82%)}
 .breath-practice .count{font-size:88px}
 .breath-practice .phase{font-size:25px}
-.breath-practice .info{position:sticky;top:84px;max-height:calc(100vh - 104px);overflow:auto}
 }
 @media(max-width:640px){
 .breath-practice{gap:12px}
