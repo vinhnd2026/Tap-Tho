@@ -31,7 +31,7 @@ Mỗi bài ghi rõ nguồn theo cách tập dưỡng sinh, khí công truyền t
 
 ## Góc Yoga
 
-- Bài 1: Yoga toàn thân, giãn và khỏe — khoảng 24 phút, 51 bước, đếm ngược từng tư thế, bước trước/bước sau, tạm dừng/tiếp tục, hình minh họa giải phẫu thật kiểu 3D thấy rõ các thớ cơ đang hoạt động (thư mục assets/, 18 hình theo nhóm tư thế), kèm dòng ghi nhóm cơ của từng tư thế.
+- Bài 1: Yoga toàn thân, giãn và khỏe — khoảng 24 phút, 51 bước, đếm ngược từng tư thế, bước trước/bước sau, tạm dừng/tiếp tục, hình minh họa giải phẫu thật kiểu 3D trên thảm yoga xanh, sàn gỗ, thấy rõ các thớ cơ đang hoạt động (thư mục assets/, 18 hình theo nhóm tư thế, mỗi hình chỉ một người, không vướng người kề bên), kèm dòng ghi nhóm cơ của từng tư thế.
 - Lời dẫn voice tiếng Việt bằng giọng đọc của trình duyệt (`vi-VN`), tự chọn giọng tiếng Việt nếu máy có, bật/tắt và chỉnh tốc độ đọc được; máy không có giọng tiếng Việt thì vẫn hiện đầy đủ chữ lời dẫn.
 
 ## Chạy offline
