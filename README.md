@@ -1,13 +1,13 @@
 # Tập Thở &amp; Yoga
 
-Trang HTML tập thở và yoga tiếng Việt, tự chứa trong một file `index.html` (không thư viện ngoài, mở offline được; lời dẫn Yoga và luân xa là file mp3 giọng nam ấm áp trong assets/voice/, đếm ngược các bài thở khác dùng giọng đọc của trình duyệt).
+Trang HTML tập thở và yoga tiếng Việt, tự chứa trong một file `index.html` (không thư viện ngoài, mở offline được; lời dẫn Yoga và luân xa là file mp3 giọng nam tiếng Việt trong assets/voice/, đếm ngược các bài thở khác dùng giọng đọc của trình duyệt).
 
 Live: https://vinhhsk.io.vn/Tap-Tho/
 
 ## Tính năng đếm
 
 - Đếm ngược giây từng pha thở (hít / giữ / thở), số đếm to ở giữa vòng tròn
-- Voice tiếng Việt đọc tên pha và đếm ngược từng giây, có lựa chọn tắt loa/voice; riêng bài Khai mở luân xa (30 giây mỗi luân xa) lời dẫn huấn luyện viên và đếm ngược 5 giây cuối là file mp3 giọng nam ấm áp đọc chậm
+- Voice tiếng Việt đọc tên pha và đếm ngược từng giây, có lựa chọn tắt loa/voice; riêng bài Khai mở luân xa (30 giây mỗi luân xa) lời dẫn huấn luyện viên và đếm ngược 5 giây cuối là file mp3 giọng nam tiếng Việt đọc chậm
 - Vòng tròn phình–xẹp đồng bộ đúng pha, vòng tiến trình của cả buổi
 - Đếm vòng/hiệp, tổng thời gian đã tập và còn lại
 - Chọn thời lượng 1/3/5/10 phút hoặc số vòng/hiệp tuỳ bài
@@ -33,7 +33,7 @@ Mỗi bài ghi rõ nguồn theo cách tập dưỡng sinh, khí công truyền t
 ## Góc Yoga
 
 - Bài 1: Yoga toàn thân, giãn và khỏe — khoảng 25 phút, 45 bước, đếm ngược từng tư thế, bước trước/bước sau, tạm dừng/tiếp tục, hình minh họa giải phẫu thật kiểu 3D trên thảm yoga xanh, sàn gỗ, thấy rõ các thớ cơ đang hoạt động (thư mục assets/, 20 hình theo nhóm tư thế, mỗi hình chỉ một người, không vướng người kề bên), kèm dòng ghi nhóm cơ của từng tư thế.
-- Lời dẫn 45 bước là file mp3 giọng nam ấm áp (assets/voice/yoga-*.mp3), bật/tắt và chỉnh tốc độ phát được, chữ lời dẫn vẫn hiện đầy đủ.
+- Lời dẫn 45 bước là file mp3 giọng nam tiếng Việt (assets/voice/yoga-*.mp3), bật/tắt và chỉnh tốc độ phát được, chữ lời dẫn vẫn hiện đầy đủ.
 
 ## Chạy offline
 
