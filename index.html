@@ -476,8 +476,8 @@ function draw(elapsed){
  elapsed=Math.min(elapsed,totalSec);
  if(prepSec&&elapsed<prepSec&&state!=="done"){
    const remain=Math.max(1,Math.ceil(prepSec-elapsed)),key="prep";
-   if(state==="running"&&key!==lastPhaseKey){speakBreath("Chuẩn bị","assets/voice/prep-chakra.mp3");lastSpokenKey=key+"-"+remain}
-   else if(state==="running"&&remain<=5&&lastSpokenKey!==key+"-"+remain){speakBreath(NUM_VI[remain],"assets/voice/num-"+remain+".mp3");lastSpokenKey=key+"-"+remain}
+   if(state==="running"&&key!==lastPhaseKey){speakBreath("Chuẩn bị","assets/voice/prep-chakra.mp3?v=2");lastSpokenKey=key+"-"+remain}
+   else if(state==="running"&&remain<=5&&lastSpokenKey!==key+"-"+remain){speakBreath(NUM_VI[remain],"assets/voice/num-"+remain+".mp3?v=2");lastSpokenKey=key+"-"+remain}
    lastPhaseKey=key;
    $("phase").textContent="Chuẩn bị";$("count").textContent=String(remain);
    $("hint").textContent="Ngồi thẳng trên thảm, thả lỏng vai, nhắm mắt, thở chậm vài hơi";
@@ -498,10 +498,10 @@ function draw(elapsed){
  const remain=Math.max(1,Math.ceil(phase.sec-tInPhase));
  if(state==="running"&&key!==lastPhaseKey){
    if(lastPhaseKey!==""){beep(phase.type==="in"?740:phase.type==="out"?520:620);buzz()}
-   speakBreath(phase.say||(phase.label+", "+(NUM_VI[remain]||remain)),phase.say?"assets/voice/chakra-"+(phaseIdx+1)+".mp3":null);
+   speakBreath(phase.say||(phase.label+", "+(NUM_VI[remain]||remain)),phase.say?"assets/voice/chakra-"+(phaseIdx+1)+".mp3?v=2":null);
    lastSpokenKey=key+"-"+remain;
  }else if(state==="running"&&lastSpokenKey!==key+"-"+remain){
-   if(!phase.say||remain<=5)speakBreath(NUM_VI[remain]||String(remain),phase.say?"assets/voice/num-"+remain+".mp3":null);
+   if(!phase.say||remain<=5)speakBreath(NUM_VI[remain]||String(remain),phase.say?"assets/voice/num-"+remain+".mp3?v=2":null);
    lastSpokenKey=key+"-"+remain;
  }
  lastPhaseKey=key;
@@ -544,7 +544,7 @@ function finish(){
  $("startBtn").textContent="▶ Tập lại";
  $("doneMsg").textContent="Xong "+totalCycles+(current.countBreaths?" hơi":" vòng")+" · "+fmt(totalSec)+". Giỏi lắm!";
  beep(880);setTimeout(()=>beep(880),250);if(navigator.vibrate&&$("vibrateToggle").checked)navigator.vibrate([60,60,120]);
- speakBreath("Hoàn thành. Giỏi lắm!","assets/voice/done-breath.mp3");
+ speakBreath("Hoàn thành. Giỏi lắm!","assets/voice/done-breath.mp3?v=2");
  saveSession(totalSec);
 }
 function reset(){
@@ -642,7 +642,7 @@ function viVoice(){if(!("speechSynthesis" in window))return null;const vs=speech
 function voiceNoteUpdate(){$("voiceNote").textContent=""}
 function speakYoga(step,idx){
  if(!$("voiceToggle").checked)return;
- playVoiceFile("assets/voice/yoga-"+String(idx+1).padStart(2,"0")+".mp3",parseFloat($("voiceRate").value)||0.95);
+ playVoiceFile("assets/voice/yoga-"+String(idx+1).padStart(2,"0")+".mp3?v=2",parseFloat($("voiceRate").value)||0.95);
 }
 function stopVoice(){stopVoiceAudio();if("speechSynthesis" in window)speechSynthesis.cancel()}
 function yogaElapsedNow(){return yogaState==="running"?yogaElapsedBefore+(performance.now()-yogaStartStamp)/1000:yogaElapsedBefore}
@@ -650,8 +650,8 @@ function drawYoga(elapsed,forceSpeak){
  elapsed=Math.max(0,Math.min(elapsed,YOGA_GRAND));
  if(elapsed<YOGA_PREP&&yogaState!=="done"){
    const remain=Math.max(1,Math.ceil(YOGA_PREP-elapsed));
-   if(yogaState==="running"&&yogaLastStep!==-2){yogaLastStep=-2;if($("voiceToggle").checked)playVoiceFile("assets/voice/prep-yoga.mp3",parseFloat($("voiceRate").value)||0.95);yogaLastPrepKey="prep-"+remain}
-   else if(yogaState==="running"&&remain<=5&&yogaLastPrepKey!=="prep-"+remain){yogaLastPrepKey="prep-"+remain;if($("voiceToggle").checked)playVoiceFile("assets/voice/num-"+remain+".mp3")}
+   if(yogaState==="running"&&yogaLastStep!==-2){yogaLastStep=-2;if($("voiceToggle").checked)playVoiceFile("assets/voice/prep-yoga.mp3?v=2",parseFloat($("voiceRate").value)||0.95);yogaLastPrepKey="prep-"+remain}
+   else if(yogaState==="running"&&remain<=5&&yogaLastPrepKey!=="prep-"+remain){yogaLastPrepKey="prep-"+remain;if($("voiceToggle").checked)playVoiceFile("assets/voice/num-"+remain+".mp3?v=2")}
    $("yogaPose").innerHTML=yogaPoseImg(YOGA_STEPS[0]);
    $("yogaMuscles").innerHTML="<b>Cơ tô xanh đang hoạt động:</b> "+(MUSCLES.seated||"");
    $("yogaTitle").textContent="Chuẩn bị";
@@ -714,7 +714,7 @@ function finishYoga(){
  drawYoga(YOGA_GRAND);$("yogaTitle").textContent="Hoàn thành 🎉";
  $("yogaStartBtn").textContent="▶ Tập lại";
  $("yogaDone").textContent="Xong bài yoga · "+fmt(YOGA_TOTAL)+". Giỏi lắm!";
- if($("voiceToggle").checked)playVoiceFile("assets/voice/done-yoga.mp3");
+ if($("voiceToggle").checked)playVoiceFile("assets/voice/done-yoga.mp3?v=2");
  const h=loadHist();h.push({day:todayKey(new Date()),sec:YOGA_TOTAL,ex:"yoga-1",at:Date.now()});
  localStorage.setItem("tap-tho-history",JSON.stringify(h.slice(-500)));renderStats();
 }
