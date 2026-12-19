@@ -419,14 +419,21 @@ const NUM_VI={1:"một",2:"hai",3:"ba",4:"bốn",5:"năm",6:"sáu",7:"bảy",8:"
 let lastSpokenKey="";
 let voiceAudio=null;
 function stopVoiceAudio(){if(voiceAudio){voiceAudio.pause();voiceAudio.removeAttribute("src");voiceAudio=null}}
-function playVoiceFile(src,rate){
+function playVoiceFile(src,rate,volume){
  stopVoiceAudio();if("speechSynthesis" in window)speechSynthesis.cancel();
- voiceAudio=new Audio(src);voiceAudio.playbackRate=rate||1;
+ voiceAudio=new Audio(src);voiceAudio.playbackRate=rate||1;voiceAudio.volume=volume==null?1:volume;
  voiceAudio.play().catch(()=>{});
 }
-function speakBreath(text,file){
+function playVoiceQueue(files,rate){
+ if(!files.length)return;
+ playVoiceFile(files[0],rate);
+ if(files.length>1&&voiceAudio)voiceAudio.onended=()=>playVoiceQueue(files.slice(1),rate);
+}
+const COUNT_VOL={5:1,4:.8,3:.6,2:.42,1:.28};
+const PHASE_VOICE={"Hít vào":"hit-vao","Thở ra":"tho-ra","Giữ hơi":"giu-hoi","Giữ trống":"giu-trong","Co cơ":"co-co","Giữ co":"giu-co","Thả ra":"tha-ra","Thả sâu":"tha-sau","Đan điền":"diem-dan-dien","Hội âm":"diem-hoi-am","Vĩ lư":"diem-vi-lu","Giáp tích":"diem-giap-tich","Ngọc chẩm":"diem-ngoc-cham","Bách hội":"diem-bach-hoi","Mạch Nhâm":"diem-mach-nham","Về đan điền":"diem-ve-dan-dien"};
+function speakBreath(text,file,volume){
  if(!$("voiceBreathToggle").checked)return;
- if(file){playVoiceFile(file);return}
+ if(file){playVoiceFile(file,1,volume);return}
  if(!("speechSynthesis" in window))return;
  speechSynthesis.cancel();
  const u=new SpeechSynthesisUtterance(text);
@@ -449,7 +456,7 @@ function setupTotals(){
  cycleSec=current.phases.reduce((a,p)=>a+p.sec,0);
  const val=current.options[optIndex][1];
  totalCycles=current.mode==="time"?Math.max(1,Math.round(val/cycleSec)):val;
- prepSec=current.id==="khai-mo-luan-xa"?20:0;
+ prepSec=20;
  totalSec=prepSec+totalCycles*cycleSec;
 }
 function openExercise(id){
@@ -476,11 +483,11 @@ function draw(elapsed){
  elapsed=Math.min(elapsed,totalSec);
  if(prepSec&&elapsed<prepSec&&state!=="done"){
    const remain=Math.max(1,Math.ceil(prepSec-elapsed)),key="prep";
-   if(state==="running"&&key!==lastPhaseKey){speakBreath("Chuẩn bị","assets/voice/prep-chakra.mp3?v=2");lastSpokenKey=key+"-"+remain}
-   else if(state==="running"&&remain<=5&&lastSpokenKey!==key+"-"+remain){speakBreath(NUM_VI[remain],"assets/voice/num-"+remain+".mp3?v=2");lastSpokenKey=key+"-"+remain}
+   if(state==="running"&&key!==lastPhaseKey){speakBreath("Chuẩn bị",current.id==="khai-mo-luan-xa"?"assets/voice/prep-chakra.mp3?v=2":"assets/voice/intro-"+current.id+".mp3?v=2");lastSpokenKey=key+"-"+remain}
+   else if(state==="running"&&remain<=5&&lastSpokenKey!==key+"-"+remain){speakBreath(NUM_VI[remain],"assets/voice/num-"+remain+".mp3?v=2",COUNT_VOL[remain]);lastSpokenKey=key+"-"+remain}
    lastPhaseKey=key;
    $("phase").textContent="Chuẩn bị";$("count").textContent=String(remain);
-   $("hint").textContent="Ngồi thẳng trên thảm, thả lỏng vai, nhắm mắt, thở chậm vài hơi";
+   $("hint").textContent=current.id==="khai-mo-luan-xa"?"Ngồi thẳng trên thảm, thả lỏng vai, nhắm mắt, thở chậm vài hơi":"Nghe hướng dẫn, thả lỏng vai, thở chậm vài hơi";
    $("mCycle").textContent="Vòng 0/"+totalCycles;
    $("mElapsed").textContent="Đã tập "+fmt(elapsed);
    $("mRemain").textContent="Còn lại "+fmt(totalSec-elapsed);
@@ -498,10 +505,15 @@ function draw(elapsed){
  const remain=Math.max(1,Math.ceil(phase.sec-tInPhase));
  if(state==="running"&&key!==lastPhaseKey){
    if(lastPhaseKey!==""){beep(phase.type==="in"?740:phase.type==="out"?520:620);buzz()}
-   speakBreath(phase.say||(phase.label+", "+(NUM_VI[remain]||remain)),phase.say?"assets/voice/chakra-"+(phaseIdx+1)+".mp3?v=2":null);
+   const phaseFile=phase.say?"assets/voice/chakra-"+(phaseIdx+1)+".mp3?v=2":(PHASE_VOICE[phase.label]?"assets/voice/phase-"+PHASE_VOICE[phase.label]+".mp3?v=2":null);
+   if(cycleIdx>0&&phaseIdx===0&&$("voiceBreathToggle").checked){
+     playVoiceQueue(["assets/voice/luot-"+(cycleIdx+1)+".mp3?v=2"].concat(phaseFile?[phaseFile]:[]));
+   }else{
+     speakBreath(phase.say||phase.label,phaseFile);
+   }
    lastSpokenKey=key+"-"+remain;
  }else if(state==="running"&&lastSpokenKey!==key+"-"+remain){
-   if(!phase.say||remain<=5)speakBreath(NUM_VI[remain]||String(remain),phase.say?"assets/voice/num-"+remain+".mp3?v=2":null);
+   if(remain<=8)speakBreath(NUM_VI[remain]||String(remain),"assets/voice/num-"+remain+".mp3?v=2",COUNT_VOL[remain]);
    lastSpokenKey=key+"-"+remain;
  }
  lastPhaseKey=key;
@@ -651,7 +663,7 @@ function drawYoga(elapsed,forceSpeak){
  if(elapsed<YOGA_PREP&&yogaState!=="done"){
    const remain=Math.max(1,Math.ceil(YOGA_PREP-elapsed));
    if(yogaState==="running"&&yogaLastStep!==-2){yogaLastStep=-2;if($("voiceToggle").checked)playVoiceFile("assets/voice/prep-yoga.mp3?v=2",parseFloat($("voiceRate").value)||0.95);yogaLastPrepKey="prep-"+remain}
-   else if(yogaState==="running"&&remain<=5&&yogaLastPrepKey!=="prep-"+remain){yogaLastPrepKey="prep-"+remain;if($("voiceToggle").checked)playVoiceFile("assets/voice/num-"+remain+".mp3?v=2")}
+   else if(yogaState==="running"&&remain<=5&&yogaLastPrepKey!=="prep-"+remain){yogaLastPrepKey="prep-"+remain;if($("voiceToggle").checked)playVoiceFile("assets/voice/num-"+remain+".mp3?v=2",1,COUNT_VOL[remain])}
    $("yogaPose").innerHTML=yogaPoseImg(YOGA_STEPS[0]);
    $("yogaMuscles").innerHTML="<b>Cơ tô xanh đang hoạt động:</b> "+(MUSCLES.seated||"");
    $("yogaTitle").textContent="Chuẩn bị";

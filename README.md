@@ -1,13 +1,13 @@
 # Tập Thở &amp; Yoga
 
-Trang HTML tập thở và yoga tiếng Việt, tự chứa trong một file `index.html` (không thư viện ngoài, mở offline được; lời dẫn Yoga và luân xa là file mp3 giọng nam tiếng Việt trong assets/voice/, đếm ngược các bài thở khác dùng giọng đọc của trình duyệt).
+Trang HTML tập thở và yoga tiếng Việt, tự chứa trong một file `index.html` (không thư viện ngoài, mở offline được; toàn bộ lời dẫn Yoga và tập thở là file mp3 giọng nam tiếng Việt trong assets/voice/).
 
 Live: https://vinhhsk.io.vn/Tap-Tho/
 
 ## Tính năng đếm
 
 - Đếm ngược giây từng pha thở (hít / giữ / thở), số đếm to ở giữa vòng tròn
-- Voice tiếng Việt đọc tên pha và đếm ngược từng giây, có lựa chọn tắt loa/voice; riêng bài Khai mở luân xa (30 giây mỗi luân xa) lời dẫn huấn luyện viên và đếm ngược 5 giây cuối là file mp3 giọng nam tiếng Việt đọc chậm
+- Mỗi bài có 20 giây chuẩn bị với lời giới thiệu, voice giọng nam tiếng Việt đọc tên pha, đếm ngược từng giây nhẹ dần (5 rõ nhất, 1 nhẹ nhất), sang lượt 2, 3... có lời dẫn báo lượt; bài Khai mở luân xa 30 giây mỗi luân xa, lời dẫn huấn luyện viên đọc chậm
 - Vòng tròn phình–xẹp đồng bộ đúng pha, vòng tiến trình của cả buổi
 - Đếm vòng/hiệp, tổng thời gian đã tập và còn lại
 - Chọn thời lượng 1/3/5/10 phút hoặc số vòng/hiệp tuỳ bài
