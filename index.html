@@ -444,11 +444,13 @@ function renderHome(){
   `<button class="card" data-id="${e.id}"><span class="tag ${e.tagClass}">${e.tag}</span><h2>${e.title}</h2><p>${e.desc}</p><div class="rhythm">${e.rhythm}</div></button>`).join("");
  document.querySelectorAll("#grid .card").forEach(c=>c.onclick=()=>openExercise(c.dataset.id));
 }
+let prepSec=0;
 function setupTotals(){
  cycleSec=current.phases.reduce((a,p)=>a+p.sec,0);
  const val=current.options[optIndex][1];
  totalCycles=current.mode==="time"?Math.max(1,Math.round(val/cycleSec)):val;
- totalSec=totalCycles*cycleSec;
+ prepSec=current.id==="khai-mo-luan-xa"?20:0;
+ totalSec=prepSec+totalCycles*cycleSec;
 }
 function openExercise(id){
  stopTimer();current=EXERCISES.find(e=>e.id===id);optIndex=current.defaultOption||0;
@@ -472,9 +474,24 @@ function renderChips(){
 }
 function draw(elapsed){
  elapsed=Math.min(elapsed,totalSec);
- const cycleFloat=elapsed/cycleSec;
+ if(prepSec&&elapsed<prepSec&&state!=="done"){
+   const remain=Math.max(1,Math.ceil(prepSec-elapsed)),key="prep";
+   if(state==="running"&&key!==lastPhaseKey){speakBreath("Chuẩn bị","assets/voice/prep-chakra.mp3");lastSpokenKey=key+"-"+remain}
+   else if(state==="running"&&remain<=5&&lastSpokenKey!==key+"-"+remain){speakBreath(NUM_VI[remain],"assets/voice/num-"+remain+".mp3");lastSpokenKey=key+"-"+remain}
+   lastPhaseKey=key;
+   $("phase").textContent="Chuẩn bị";$("count").textContent=String(remain);
+   $("hint").textContent="Ngồi thẳng trên thảm, thả lỏng vai, nhắm mắt, thở chậm vài hơi";
+   $("mCycle").textContent="Vòng 0/"+totalCycles;
+   $("mElapsed").textContent="Đã tập "+fmt(elapsed);
+   $("mRemain").textContent="Còn lại "+fmt(totalSec-elapsed);
+   $("ring").style.strokeDashoffset=CIRC*(1-elapsed/totalSec);
+   $("disc").style.transform="scale("+(reduced?.86:.82)+")";
+   return elapsed;
+ }
+ const e2=elapsed-prepSec;
+ const cycleFloat=e2/cycleSec;
  const cycleIdx=Math.min(totalCycles-1,Math.floor(cycleFloat));
- let tInCycle=elapsed-cycleIdx*cycleSec,phase=current.phases[0],phaseStart=0,phaseIdx=0;
+ let tInCycle=e2-cycleIdx*cycleSec,phase=current.phases[0],phaseStart=0,phaseIdx=0;
  for(let i=0;i<current.phases.length;i++){const p=current.phases[i];if(tInCycle<phaseStart+p.sec){phase=p;phaseIdx=i;break}phaseStart+=p.sec}
  const tInPhase=tInCycle-phaseStart,phaseProgress=tInPhase/phase.sec;
  const key=cycleIdx+"-"+phase.label+"-"+phaseStart;
@@ -619,6 +636,7 @@ cactus:"cơ vai, cơ lưng trên, cơ tứ đầu đùi chân trước, cơ môn
 const YOGA_STARTS=[];let YOGA_TOTAL=0;
 YOGA_STEPS.forEach(s=>{YOGA_STARTS.push(YOGA_TOTAL);YOGA_TOTAL+=s.sec});
 let yogaState="idle",yogaElapsedBefore=0,yogaStartStamp=0,yogaRaf=0,yogaLastStep=-1;
+const YOGA_PREP=20,YOGA_GRAND=YOGA_TOTAL+YOGA_PREP;let yogaLastPrepKey="";
 function yogaPoseImg(step){const flipRight=["side","lunge","crescent-twist","cactus"].includes(step.pose);const flip=(flipRight?/phải/:/trái/).test(step.title)?' class="flip"':"";return '<img'+flip+' src="assets/'+step.pose+'.webp" alt="Hình giải phẫu cơ: '+step.title+'">'}
 function viVoice(){if(!("speechSynthesis" in window))return null;const vs=speechSynthesis.getVoices();return vs.find(v=>/^vi/i.test(v.lang))||null}
 function voiceNoteUpdate(){$("voiceNote").textContent=""}
@@ -629,7 +647,24 @@ function speakYoga(step,idx){
 function stopVoice(){stopVoiceAudio();if("speechSynthesis" in window)speechSynthesis.cancel()}
 function yogaElapsedNow(){return yogaState==="running"?yogaElapsedBefore+(performance.now()-yogaStartStamp)/1000:yogaElapsedBefore}
 function drawYoga(elapsed,forceSpeak){
- elapsed=Math.max(0,Math.min(elapsed,YOGA_TOTAL));
+ elapsed=Math.max(0,Math.min(elapsed,YOGA_GRAND));
+ if(elapsed<YOGA_PREP&&yogaState!=="done"){
+   const remain=Math.max(1,Math.ceil(YOGA_PREP-elapsed));
+   if(yogaState==="running"&&yogaLastStep!==-2){yogaLastStep=-2;if($("voiceToggle").checked)playVoiceFile("assets/voice/prep-yoga.mp3",parseFloat($("voiceRate").value)||0.95);yogaLastPrepKey="prep-"+remain}
+   else if(yogaState==="running"&&remain<=5&&yogaLastPrepKey!=="prep-"+remain){yogaLastPrepKey="prep-"+remain;if($("voiceToggle").checked)playVoiceFile("assets/voice/num-"+remain+".mp3")}
+   $("yogaPose").innerHTML=yogaPoseImg(YOGA_STEPS[0]);
+   $("yogaMuscles").innerHTML="<b>Cơ tô xanh đang hoạt động:</b> "+(MUSCLES.seated||"");
+   $("yogaTitle").textContent="Chuẩn bị";
+   $("yogaSay").textContent="Trải thảm, để sẵn khoảng trống vừa một sải tay và một bức tường gần đó để vịn khi thăng bằng. Thả lỏng vai, thở chậm vài hơi.";
+   $("yogaCount").textContent=String(remain);
+   $("yogaStepMeta").textContent="Bước 0/"+YOGA_STEPS.length;
+   $("yogaElapsed").textContent="Đã tập "+fmt(elapsed);
+   $("yogaRemain").textContent="Còn lại "+fmt(YOGA_GRAND-elapsed);
+   $("yogaBar").style.width=(elapsed/YOGA_GRAND*100)+"%";
+   $("yogaNext").textContent="Tiếp theo: "+YOGA_STEPS[0].title;
+   return -1;
+ }
+ elapsed=elapsed-YOGA_PREP;
  let idx=YOGA_STEPS.length-1;
  for(let i=0;i<YOGA_STEPS.length;i++){if(elapsed<YOGA_STARTS[i]+YOGA_STEPS[i].sec){idx=i;break}}
  const step=YOGA_STEPS[idx],tIn=elapsed-YOGA_STARTS[idx];
@@ -649,15 +684,15 @@ function drawYoga(elapsed,forceSpeak){
  }
  $("yogaCount").textContent=yogaState==="done"?"✓":String(Math.ceil(step.sec-tIn));
  $("yogaStepMeta").textContent="Bước "+(idx+1)+"/"+YOGA_STEPS.length;
- $("yogaElapsed").textContent="Đã tập "+fmt(elapsed);
+ $("yogaElapsed").textContent="Đã tập "+fmt(elapsed+YOGA_PREP);
  $("yogaRemain").textContent="Còn lại "+fmt(YOGA_TOTAL-elapsed);
- $("yogaBar").style.width=(elapsed/YOGA_TOTAL*100)+"%";
+ $("yogaBar").style.width=((elapsed+YOGA_PREP)/YOGA_GRAND*100)+"%";
  $("yogaNext").textContent=idx+1<YOGA_STEPS.length?"Tiếp theo: "+YOGA_STEPS[idx+1].title:"Bước cuối của bài";
  return idx;
 }
 function tickYoga(){
  const e=yogaElapsedNow();
- if(e>=YOGA_TOTAL){finishYoga();return}
+ if(e>=YOGA_GRAND){finishYoga();return}
  drawYoga(e);yogaRaf=requestAnimationFrame(tickYoga);
 }
 function startPauseYoga(){
@@ -675,8 +710,8 @@ function startPauseYoga(){
  }
 }
 function finishYoga(){
- cancelAnimationFrame(yogaRaf);yogaState="done";yogaElapsedBefore=YOGA_TOTAL;
- drawYoga(YOGA_TOTAL);$("yogaTitle").textContent="Hoàn thành 🎉";
+ cancelAnimationFrame(yogaRaf);yogaState="done";yogaElapsedBefore=YOGA_GRAND;
+ drawYoga(YOGA_GRAND);$("yogaTitle").textContent="Hoàn thành 🎉";
  $("yogaStartBtn").textContent="▶ Tập lại";
  $("yogaDone").textContent="Xong bài yoga · "+fmt(YOGA_TOTAL)+". Giỏi lắm!";
  if($("voiceToggle").checked)playVoiceFile("assets/voice/done-yoga.mp3");
@@ -702,7 +737,7 @@ function renderYogaToc(){
  document.querySelectorAll("#yogaStepList .stepitem").forEach(b=>b.onclick=()=>jumpToStep(+b.dataset.i));
 }
 function jumpToStep(idx){
- yogaElapsedBefore=YOGA_STARTS[idx]+0.01;yogaLastStep=-1;
+ yogaElapsedBefore=YOGA_PREP+YOGA_STARTS[idx]+0.01;yogaLastStep=-1;
  if(yogaState==="idle"||yogaState==="done")yogaState="paused";
  if(yogaState==="running")yogaStartStamp=performance.now();
  $("yogaDone").textContent="";
@@ -713,7 +748,7 @@ function jumpToStep(idx){
 function jumpYoga(delta){
  const e=yogaElapsedNow();let idx=drawYoga(e);
  idx=Math.max(0,Math.min(YOGA_STEPS.length-1,idx+delta));
- yogaElapsedBefore=YOGA_STARTS[idx]+0.01;yogaLastStep=-1;
+ yogaElapsedBefore=YOGA_PREP+YOGA_STARTS[idx]+0.01;yogaLastStep=-1;
  if(yogaState==="done")yogaState="paused";
  if(yogaState==="running")yogaStartStamp=performance.now();
  $("yogaStartBtn").textContent=yogaState==="running"?"⏸ Tạm dừng":yogaState==="paused"?"▶ Tiếp tục":"▶ Bắt đầu";
