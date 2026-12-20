@@ -417,12 +417,20 @@ function beep(freq){
 function buzz(){if($("vibrateToggle").checked&&navigator.vibrate)navigator.vibrate(40)}
 const NUM_VI={1:"một",2:"hai",3:"ba",4:"bốn",5:"năm",6:"sáu",7:"bảy",8:"tám",9:"chín",10:"mười",11:"mười một",12:"mười hai",13:"mười ba",14:"mười bốn",15:"mười lăm",16:"mười sáu",17:"mười bảy",18:"mười tám",19:"mười chín",20:"hai mươi"};
 let lastSpokenKey="";
-let voiceAudio=null;
-function stopVoiceAudio(){if(voiceAudio){voiceAudio.pause();voiceAudio.removeAttribute("src");voiceAudio=null}}
-function playVoiceFile(src,rate,volume){
+let voiceAudio=null,announceAudio=null;
+function stopVoiceAudio(){
+ if(voiceAudio){voiceAudio.pause();voiceAudio.removeAttribute("src");voiceAudio=null}
+ if(announceAudio){announceAudio.pause();announceAudio.removeAttribute("src");announceAudio=null}
+}
+function playVoiceFile(src,rate,volume,offset){
  stopVoiceAudio();if("speechSynthesis" in window)speechSynthesis.cancel();
  voiceAudio=new Audio(src);voiceAudio.playbackRate=rate||1;voiceAudio.volume=volume==null?1:volume;
+ if(offset)voiceAudio.addEventListener("loadedmetadata",()=>{try{voiceAudio.currentTime=offset}catch(e){}},{once:true});
  voiceAudio.play().catch(()=>{});
+}
+function playAnnounce(src){
+ if(announceAudio){announceAudio.pause();announceAudio=null}
+ announceAudio=new Audio(src);announceAudio.play().catch(()=>{});
 }
 function playVoiceQueue(files,rate){
  if(!files.length)return;
@@ -505,15 +513,18 @@ function draw(elapsed){
  const remain=Math.max(1,Math.ceil(phase.sec-tInPhase));
  if(state==="running"&&key!==lastPhaseKey){
    if(lastPhaseKey!==""){beep(phase.type==="in"?740:phase.type==="out"?520:620);buzz()}
-   const phaseFile=phase.say?"assets/voice/chakra-"+(phaseIdx+1)+".mp3?v=2":(PHASE_VOICE[phase.label]?"assets/voice/phase-"+PHASE_VOICE[phase.label]+".mp3?v=2":null);
-   if(cycleIdx>0&&phaseIdx===0&&$("voiceBreathToggle").checked){
-     playVoiceQueue(["assets/voice/luot-"+(cycleIdx+1)+".mp3?v=2"].concat(phaseFile?[phaseFile]:[]));
-   }else{
-     speakBreath(phase.say||phase.label,phaseFile);
+   if(phase.say){
+     if(cycleIdx>0&&phaseIdx===0&&$("voiceBreathToggle").checked)playVoiceQueue(["assets/voice/luot-"+(cycleIdx+1)+".mp3?v=2","assets/voice/chakra-"+(phaseIdx+1)+".mp3?v=2"]);
+     else speakBreath(phase.say,"assets/voice/chakra-"+(phaseIdx+1)+".mp3?v=2");
+   }else if(phaseIdx===0&&$("voiceBreathToggle").checked){
+     playVoiceFile("assets/voice/cycle-"+current.id+(cycleIdx>0?"-nolabel":"")+".mp3?v=3");
+     if(cycleIdx>0)playAnnounce("assets/voice/luot-"+(cycleIdx+1)+".mp3?v=2");
+   }else if(!voiceAudio&&$("voiceBreathToggle").checked){
+     playVoiceFile("assets/voice/cycle-"+current.id+(cycleIdx>0?"-nolabel":"")+".mp3?v=3",1,1,(elapsed-prepSec)%cycleSec);
    }
    lastSpokenKey=key+"-"+remain;
- }else if(state==="running"&&lastSpokenKey!==key+"-"+remain){
-   if(remain<=8)speakBreath(NUM_VI[remain]||String(remain),"assets/voice/num-"+remain+".mp3?v=2",COUNT_VOL[remain]);
+ }else if(state==="running"&&phase.say&&lastSpokenKey!==key+"-"+remain){
+   if(remain<=5)speakBreath(NUM_VI[remain],"assets/voice/num-"+remain+".mp3?v=2",COUNT_VOL[remain]);
    lastSpokenKey=key+"-"+remain;
  }
  lastPhaseKey=key;
