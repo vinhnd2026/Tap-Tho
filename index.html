@@ -428,6 +428,17 @@ function playVoiceFile(src,rate,volume,offset){
  if(offset)voiceAudio.addEventListener("loadedmetadata",()=>{try{voiceAudio.currentTime=offset}catch(e){}},{once:true});
  voiceAudio.play().catch(()=>{});
 }
+let sessionAudio=null;
+function sessionSrc(){return "assets/voice/session-"+current.id+"-"+current.options[optIndex][1]+".mp3?v=4"}
+function playSession(elapsed){
+ if(!$("voiceBreathToggle").checked)return;
+ if(!sessionAudio||!sessionAudio.src.includes(sessionSrc().split("?")[0])){sessionAudio=new Audio(sessionSrc());sessionAudio.preload="auto"}
+ const seek=()=>{try{if(Math.abs(sessionAudio.currentTime-elapsed)>0.4)sessionAudio.currentTime=elapsed}catch(e){}};
+ if(sessionAudio.readyState>=1)seek();else sessionAudio.addEventListener("loadedmetadata",seek,{once:true});
+ sessionAudio.play().catch(()=>{});
+}
+function pauseSession(){if(sessionAudio)sessionAudio.pause()}
+function stopSession(){if(sessionAudio){sessionAudio.pause();sessionAudio.removeAttribute("src");sessionAudio=null}}
 function playAnnounce(src){
  if(announceAudio){announceAudio.pause();announceAudio=null}
  announceAudio=new Audio(src);announceAudio.play().catch(()=>{});
@@ -491,8 +502,6 @@ function draw(elapsed){
  elapsed=Math.min(elapsed,totalSec);
  if(prepSec&&elapsed<prepSec&&state!=="done"){
    const remain=Math.max(1,Math.ceil(prepSec-elapsed)),key="prep";
-   if(state==="running"&&key!==lastPhaseKey){speakBreath("Chuẩn bị",current.id==="khai-mo-luan-xa"?"assets/voice/prep-chakra.mp3?v=2":"assets/voice/intro-"+current.id+".mp3?v=2");lastSpokenKey=key+"-"+remain}
-   else if(state==="running"&&remain<=5&&lastSpokenKey!==key+"-"+remain){speakBreath(NUM_VI[remain],"assets/voice/num-"+remain+".mp3?v=2",COUNT_VOL[remain]);lastSpokenKey=key+"-"+remain}
    lastPhaseKey=key;
    $("phase").textContent="Chuẩn bị";$("count").textContent=String(remain);
    $("hint").textContent=current.id==="khai-mo-luan-xa"?"Ngồi thẳng trên thảm, thả lỏng vai, nhắm mắt, thở chậm vài hơi":"Nghe hướng dẫn, thả lỏng vai, thở chậm vài hơi";
@@ -513,18 +522,6 @@ function draw(elapsed){
  const remain=Math.max(1,Math.ceil(phase.sec-tInPhase));
  if(state==="running"&&key!==lastPhaseKey){
    if(lastPhaseKey!==""){beep(phase.type==="in"?740:phase.type==="out"?520:620);buzz()}
-   if(phase.say){
-     if(cycleIdx>0&&phaseIdx===0&&$("voiceBreathToggle").checked)playVoiceQueue(["assets/voice/luot-"+(cycleIdx+1)+".mp3?v=2","assets/voice/chakra-"+(phaseIdx+1)+".mp3?v=2"]);
-     else speakBreath(phase.say,"assets/voice/chakra-"+(phaseIdx+1)+".mp3?v=2");
-   }else if(phaseIdx===0&&$("voiceBreathToggle").checked){
-     playVoiceFile("assets/voice/cycle-"+current.id+(cycleIdx>0?"-nolabel":"")+".mp3?v=3");
-     if(cycleIdx>0)playAnnounce("assets/voice/luot-"+(cycleIdx+1)+".mp3?v=2");
-   }else if(!voiceAudio&&$("voiceBreathToggle").checked){
-     playVoiceFile("assets/voice/cycle-"+current.id+(cycleIdx>0?"-nolabel":"")+".mp3?v=3",1,1,(elapsed-prepSec)%cycleSec);
-   }
-   lastSpokenKey=key+"-"+remain;
- }else if(state==="running"&&phase.say&&lastSpokenKey!==key+"-"+remain){
-   if(remain<=5)speakBreath(NUM_VI[remain],"assets/voice/num-"+remain+".mp3?v=2",COUNT_VOL[remain]);
    lastSpokenKey=key+"-"+remain;
  }
  lastPhaseKey=key;
@@ -553,13 +550,13 @@ function startPause(){
  if(state==="idle"||state==="done"){
    setupTotals();elapsedBefore=0;lastPhaseKey="";lastSpokenKey="";state="running";
    $("doneMsg").textContent="";startStamp=performance.now();
-   $("startBtn").textContent="⏸ Tạm dừng";beep(740);tick();
+   $("startBtn").textContent="⏸ Tạm dừng";beep(740);playSession(0);tick();
  }else if(state==="running"){
-   elapsedBefore+=(performance.now()-startStamp)/1000;state="paused";stopTimer();stopVoice();lastPhaseKey="";lastSpokenKey="";
+   elapsedBefore+=(performance.now()-startStamp)/1000;state="paused";stopTimer();pauseSession();lastPhaseKey="";lastSpokenKey="";
    $("startBtn").textContent="▶ Tiếp tục";draw(elapsedBefore);
  }else if(state==="paused"){
    state="running";startStamp=performance.now();
-   $("startBtn").textContent="⏸ Tạm dừng";tick();
+   $("startBtn").textContent="⏸ Tạm dừng";playSession(elapsedBefore);tick();
  }
 }
 function finish(){
@@ -567,11 +564,10 @@ function finish(){
  $("startBtn").textContent="▶ Tập lại";
  $("doneMsg").textContent="Xong "+totalCycles+(current.countBreaths?" hơi":" vòng")+" · "+fmt(totalSec)+". Giỏi lắm!";
  beep(880);setTimeout(()=>beep(880),250);if(navigator.vibrate&&$("vibrateToggle").checked)navigator.vibrate([60,60,120]);
- speakBreath("Hoàn thành. Giỏi lắm!","assets/voice/done-breath.mp3?v=2");
  saveSession(totalSec);
 }
 function reset(){
- stopTimer();stopVoice();state="idle";elapsedBefore=0;lastPhaseKey="";lastSpokenKey="";
+ stopTimer();stopVoice();stopSession();state="idle";elapsedBefore=0;lastPhaseKey="";lastSpokenKey="";
  setupTotals();draw(0);
  $("phase").textContent="Sẵn sàng";$("count").textContent="–";
  $("hint").textContent="";
@@ -579,9 +575,9 @@ function reset(){
  $("startBtn").textContent="▶ Bắt đầu";$("doneMsg").textContent="";
 }
 $("startBtn").onclick=startPause;
-$("voiceBreathToggle").onchange=()=>{if(!$("voiceBreathToggle").checked)stopVoice();else{lastPhaseKey="";lastSpokenKey="";voiceBreathNoteUpdate()}};
+$("voiceBreathToggle").onchange=()=>{if(!$("voiceBreathToggle").checked)pauseSession();else if(state==="running")playSession(elapsedBefore+(performance.now()-startStamp)/1000)};
 $("resetBtn").onclick=()=>{if(state==="running"||state==="paused")saveSession(elapsedBefore+(state==="running"?(performance.now()-startStamp)/1000:0));reset()};
-$("backBtn").onclick=()=>{stopTimer();stopVoice();state="idle";$("practice").classList.add("hidden");$("home").classList.remove("hidden");renderStats();window.scrollTo({top:0})};
+$("backBtn").onclick=()=>{stopTimer();stopVoice();stopSession();state="idle";$("practice").classList.add("hidden");$("home").classList.remove("hidden");renderStats();window.scrollTo({top:0})};
 document.addEventListener("keydown",e=>{
  if(e.code==="Space"&&current&&!$("practice").classList.contains("hidden")&&e.target.tagName!=="INPUT"){e.preventDefault();startPause()}
 });
